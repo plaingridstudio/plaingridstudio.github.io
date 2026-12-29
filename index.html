@@ -581,7 +581,7 @@
 </head>
 <body>
   <div class="preview-strip mono">
-    PLAIN GRID STUDIO · SPATIAL SYSTEMS &amp; EDITORIAL PRESENTATION
+    PLAIN GRID STUDIO · INDEPENDENT STUDIO &amp; ARCHIVE
   </div>
 
   <header class="topbar">
@@ -606,8 +606,8 @@
         <div>
           <h1 class="hero-title serif-en">Spatial Systems &amp; Editorial Presentation</h1>
           <p class="hero-sub">
-            복잡한 건축·인테리어 작업 과정을 정돈된 도면과 프레젠테이션 시스템으로 옮깁니다.
-            BIM 실무 기준과 여백 있는 편집 그리드를 함께 다룹니다.
+            Seohyeon (Claire) Lee의 개인 스튜디오 겸 아카이브입니다.
+            복잡한 건축·인테리어 작업 과정을 정돈된 도면과 PPTX 프레젠테이션 시스템으로 기록합니다.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#templates">템플릿 보기</a>
@@ -691,10 +691,7 @@
           <article class="tpl-card" data-cat="free portfolio">
             <div>
               <div class="tpl-visual">
-                <div class="tpl-typographic">
-                  <span class="big serif-en">02</span>
-                  <span class="small mono">Free Starter · No InDesign</span>
-                </div>
+                <img src="free_sample.jpg" alt="Free 2-Slide Sample template cover" />
               </div>
               <div class="tpl-body">
                 <div class="tpl-top">
@@ -736,10 +733,7 @@
           <article class="tpl-card" data-cat="portfolio">
             <div>
               <div class="tpl-visual">
-                <div class="tpl-typographic" style="background: color-mix(in srgb, var(--accent) 14%, var(--bg-alt)); width: 100%; height: 100%; justify-content: center;">
-                  <span class="big serif-en">12</span>
-                  <span class="small mono">Olive Edition · Junior Arch</span>
-                </div>
+                <img src="olive12.jpg" alt="Junior Arch Olive 12 slides template cover" />
               </div>
               <div class="tpl-body">
                 <div class="tpl-top">
@@ -760,10 +754,7 @@
           <article class="tpl-card" data-cat="portfolio">
             <div>
               <div class="tpl-visual">
-                <div class="tpl-typographic">
-                  <span class="big serif-en">20</span>
-                  <span class="small mono">Spatial &amp; Interior Full Deck</span>
-                </div>
+                <img src="spatial20.jpg" alt="Spatial Architecture 20 slides template cover" />
               </div>
               <div class="tpl-body">
                 <div class="tpl-top">
@@ -805,10 +796,7 @@
           <article class="tpl-card" data-cat="pitch">
             <div>
               <div class="tpl-visual">
-                <div class="tpl-typographic">
-                  <span class="big serif-en">30</span>
-                  <span class="small mono">B2B Proposal Master · KO</span>
-                </div>
+                <img src="b2b30.jpg" alt="B2B Proposal Master 30 slides template cover" />
               </div>
               <div class="tpl-body">
                 <div class="tpl-top">
@@ -820,8 +808,8 @@
               </div>
             </div>
             <div class="tpl-foot">
-              <span class="tpl-status mono">QUEUED</span>
-              <a class="tpl-link" href="prompt:Plain Grid Studio 홈페이지 목업의 B2B 제안서 30장 크몽 진행 상황 알려줘">일정 보기</a>
+              <span class="tpl-status mono">COMING SOON</span>
+              <a class="tpl-link" href="mailto:l.pearllee22@gmail.com?subject=%5BPlain%20Grid%20Studio%5D%20B2B%20%EC%A0%9C%EC%95%88%EC%84%9C%2030%EC%9E%A5%20%EC%B6%9C%EC%8B%9C%20%EB%AC%B8%EC%9D%98">출시 문의</a>
             </div>
           </article>
         </div>
@@ -924,7 +912,7 @@
               <label for="inqMsg">메시지</label>
               <textarea id="inqMsg" placeholder="궁금한 점이나 프로젝트 개요를 가볍게 적어 주세요."></textarea>
             </div>
-            <button class="btn btn-primary" type="submit" style="width: 100%;">문의 보내기 (목업 테스트)</button>
+            <button class="btn btn-primary" type="submit" style="width: 100%;">이메일로 문의 보내기</button>
             <div class="toast" id="toast" role="status"></div>
           </form>
         </div>
@@ -934,7 +922,7 @@
 
   <footer class="wrap mono">
     <span>© 2027 PLAIN GRID STUDIO · SEOHYEON (CLAIRE) LEE</span>
-    <span>PROTOTYPE HOMEPAGE · NO REAL SUBMISSIONS</span>
+    <span>INDEPENDENT STUDIO &amp; ARCHIVE</span>
   </footer>
 
   <script>
@@ -963,14 +951,20 @@
       });
     });
 
-    // Mock inquiry submit (no external network, clearly prototype)
+    // Direct mailto inquiry compose (real email app launch)
     const form = document.getElementById('inquiryForm');
     const toast = document.getElementById('toast');
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('inqName').value.trim() || '방문자님';
-      toast.textContent = `${name}, 이건 가상 목업이라 실제로 전송되지는 않았어요. 진짜 오픈할 때는 이 버튼을 메일이나 자동 폼으로 바로 연결하면 됩니다!`;
+      const name = document.getElementById('inqName').value.trim() || '방문자';
+      const typeEl = document.getElementById('inqType');
+      const typeLabel = typeEl.options[typeEl.selectedIndex].text;
+      const msg = document.getElementById('inqMsg').value.trim() || '안녕하세요, 가볍게 문의드립니다.';
+      const subject = encodeURIComponent(`[Plain Grid Studio] ${typeLabel} — ${name}`);
+      const body = encodeURIComponent(`이름/팀: ${name}\n문의 유형: ${typeLabel}\n\n${msg}`);
+      toast.textContent = '이메일 앱을 열고 있어요. 혹시 열리지 않으면 왼쪽 l.pearllee22@gmail.com 으로 바로 보내 주세요.';
       toast.classList.add('show');
+      window.location.href = `mailto:l.pearllee22@gmail.com?subject=${subject}&body=${body}`;
     });
   </script>
 </body>
