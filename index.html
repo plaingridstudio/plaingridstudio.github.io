@@ -397,9 +397,10 @@
     }
     .tpl-top {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: baseline;
-      gap: 8px;
+      gap: 2px 8px;
     }
     .tpl-name {
       font-size: 16px;
@@ -429,11 +430,38 @@
       align-items: center;
       gap: 10px;
     }
+    .tpl-live {
+      border-top: 1px solid var(--line);
+      background: var(--bg-alt);
+    }
+    .tpl-live-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 16px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .tpl-live-price {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      white-space: nowrap;
+    }
     .tpl-status {
       font-size: 11px;
       padding: 3px 8px;
       background: var(--badge-bg);
       color: var(--ink-soft);
+    }
+    .tpl-status.tpl-status-live {
+      background: var(--accent);
+      color: var(--accent-ink);
     }
     .tpl-link {
       font-size: 13px;
@@ -529,6 +557,20 @@
     .channel-links span.role {
       font-size: 12px;
       color: var(--ink-soft);
+    }
+    .aside-note {
+      margin-top: 14px;
+      font-size: 11px;
+      color: var(--ink-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .aside-note a {
+      color: var(--ink-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
     .form-box {
       background: var(--surface);
@@ -674,13 +716,13 @@
           <span class="index-label mono">02 / TEMPLATE LIBRARY</span>
           <h2 class="section-title serif-ko">직접 써서 정돈한 PPTX 시스템.</h2>
           <p class="section-desc">
-            글로벌 판매 중인 Gumroad 5단 라인업과 국내 크몽 준비 라인업입니다.
+            글로벌 Gumroad 라인업, 국내 크몽 라이브 템플릿, 그리고 곧 공개될 신규 2종입니다.
             원하는 단계만 골라 바로 열어 볼 수 있어요.
           </p>
         </div>
 
         <div class="filter-row" role="tablist" aria-label="Template category filter">
-          <button class="chip active" type="button" data-filter="all">전체 (6)</button>
+          <button class="chip active" type="button" data-filter="all">전체 (8)</button>
           <button class="chip" type="button" data-filter="free">무료 샘플</button>
           <button class="chip" type="button" data-filter="portfolio">포트폴리오</button>
           <button class="chip" type="button" data-filter="pitch">피치덱 · B2B</button>
@@ -712,20 +754,28 @@
           <article class="tpl-card" data-cat="portfolio">
             <div>
               <div class="tpl-visual">
-                <img src="core_skill.jpg" alt="Core Skill Portfolio 6 slides" />
+                <img src="core_skill_modern.jpg" alt="Core Skill Portfolio 6 slides — KO and EN" />
               </div>
               <div class="tpl-body">
                 <div class="tpl-top">
                   <h3 class="tpl-name">Core Skill Portfolio</h3>
                   <span class="tpl-price mono">$19</span>
                 </div>
-                <div class="tpl-meta mono">6 SLIDES · PPTX · EN</div>
-                <p class="tpl-desc">실무 핵심 역량 1~2개만 빠르게 추려 보여 주는 컴팩트 6장 포트폴리오.</p>
+                <div class="tpl-meta mono">6 SLIDES · PPTX · KO / EN</div>
+                <p class="tpl-desc">실무 핵심 역량 1~2개만 빠르게 추려 보여 주는 컴팩트 6장 포트폴리오. 영문본은 Gumroad, 국문·영문 세트는 크몽에 있습니다.</p>
               </div>
             </div>
-            <div class="tpl-foot">
-              <span class="tpl-status mono">PUBLISHED</span>
-              <a class="tpl-link" href="https://pearllee1.gumroad.com/l/klmrrz">열어 보기</a>
+            <div>
+              <div class="tpl-live">
+                <a class="tpl-live-link" href="https://kmong.com/gig/986736">
+                  <span class="tpl-status tpl-status-live mono">LIVE ON KMONG</span>
+                  <span class="tpl-live-price mono">₩29,000 · 보기 ↗</span>
+                </a>
+              </div>
+              <div class="tpl-foot">
+                <span class="tpl-status mono">PUBLISHED</span>
+                <a class="tpl-link" href="https://pearllee1.gumroad.com/l/klmrrz">열어 보기</a>
+              </div>
             </div>
           </article>
 
@@ -812,6 +862,48 @@
               <a class="tpl-link" href="mailto:l.pearllee22@gmail.com?subject=%5BPlain%20Grid%20Studio%5D%20B2B%20%EC%A0%9C%EC%95%88%EC%84%9C%2030%EC%9E%A5%20%EC%B6%9C%EC%8B%9C%20%EB%AC%B8%EC%9D%98">출시 문의</a>
             </div>
           </article>
+
+          <!-- Interior FF&E Moodboard Deck -->
+          <article class="tpl-card" data-cat="portfolio">
+            <div>
+              <div class="tpl-visual">
+                <img src="ffe_moodboard.jpg" alt="Interior FF&E Moodboard Deck 12 slides template cover" />
+              </div>
+              <div class="tpl-body">
+                <div class="tpl-top">
+                  <h3 class="tpl-name">Interior FF&amp;E · Moodboard Deck</h3>
+                  <span class="tpl-price mono">₩39,000 / $29</span>
+                </div>
+                <div class="tpl-meta mono">12 SLIDES · PPTX · EN / KO</div>
+                <p class="tpl-desc">자재·가구·조명 무드보드와 FF&amp;E 스케줄, 컬러 팔레트를 한 덱으로 묶은 12장 인테리어 제안서. 16:9 PPTX.</p>
+              </div>
+            </div>
+            <div class="tpl-foot">
+              <span class="tpl-status mono">COMING SOON</span>
+              <a class="tpl-link" href="mailto:l.pearllee22@gmail.com?subject=%5BPlain%20Grid%20Studio%5D%20Interior%20FF%26E%20Moodboard%20Deck%20%EC%B6%9C%EC%8B%9C%20%EB%AC%B8%EC%9D%98">출시 문의</a>
+            </div>
+          </article>
+
+          <!-- BIM & Revit Practice Deck -->
+          <article class="tpl-card" data-cat="portfolio">
+            <div>
+              <div class="tpl-visual">
+                <img src="bim_revit_deck.jpg" alt="BIM &amp; Revit Practice Deck 12 slides template cover" />
+              </div>
+              <div class="tpl-body">
+                <div class="tpl-top">
+                  <h3 class="tpl-name">BIM &amp; Revit Practice Deck</h3>
+                  <span class="tpl-price mono">₩49,000 / $35</span>
+                </div>
+                <div class="tpl-meta mono">12 SLIDES · PPTX · LOD 300 / 350</div>
+                <p class="tpl-desc">Scan-to-BIM 전후 비교, LOD 300/350 범위표, Navisworks 간섭 로그까지 실무 기록으로 엮은 12장. NDA-safe 익명화 프레임.</p>
+              </div>
+            </div>
+            <div class="tpl-foot">
+              <span class="tpl-status mono">COMING SOON</span>
+              <a class="tpl-link" href="mailto:l.pearllee22@gmail.com?subject=%5BPlain%20Grid%20Studio%5D%20BIM%20%26%20Revit%20Practice%20Deck%20%EC%B6%9C%EC%8B%9C%20%EB%AC%B8%EC%9D%98">출시 문의</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -876,23 +968,33 @@
         </div>
 
         <div class="contact-grid">
-          <div class="channel-links">
-            <a href="https://pearllee1.gumroad.com">
-              <span>Gumroad</span>
-              <span class="role mono">GLOBAL TEMPLATES ↗</span>
-            </a>
-            <a href="https://www.behance.net/plaingridstudio">
-              <span>Behance</span>
-              <span class="role mono">VISUAL ARCHIVE ↗</span>
-            </a>
-            <a href="https://www.linkedin.com/in/seohyeon-lee-bim">
-              <span>LinkedIn</span>
-              <span class="role mono">BIM &amp; CAREER ↗</span>
-            </a>
-            <a href="mailto:l.pearllee22@gmail.com">
-              <span>Email</span>
-              <span class="role mono">l.pearllee22@gmail.com</span>
-            </a>
+          <div>
+            <div class="channel-links">
+              <a href="https://pearllee1.gumroad.com">
+                <span>Gumroad</span>
+                <span class="role mono">GLOBAL TEMPLATES ↗</span>
+              </a>
+              <a href="https://kmong.com/gig/986736">
+                <span>Kmong</span>
+                <span class="role mono">KR TEMPLATES ↗</span>
+              </a>
+              <a href="https://www.behance.net/plaingridstudio">
+                <span>Behance</span>
+                <span class="role mono">VISUAL ARCHIVE ↗</span>
+              </a>
+              <a href="https://www.linkedin.com/in/seohyeon-lee-bim">
+                <span>LinkedIn</span>
+                <span class="role mono">BIM &amp; CAREER ↗</span>
+              </a>
+              <a href="mailto:l.pearllee22@gmail.com">
+                <span>Email</span>
+                <span class="role mono">l.pearllee22@gmail.com</span>
+              </a>
+            </div>
+            <p class="aside-note">
+              <span class="mono">NOTION TEMPLATE</span>
+              <a href="https://kmong.com/gig/986448">온결 · 루틴 노트 ↗</a>
+            </p>
           </div>
 
           <form class="form-box" id="inquiryForm">
