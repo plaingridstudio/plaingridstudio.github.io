@@ -1,9 +1,26 @@
 <!doctype html>
-<html lang="ko" data-wide>
+<html lang="en" data-wide>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Plain Grid Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&amp;family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script>
+    // Resolve language before first paint: ?lang=ko|en > localStorage(pgs_lang) > default 'en'
+    (function () {
+      var lang = 'en';
+      try {
+        var q = new URLSearchParams(window.location.search).get('lang');
+        var s = window.localStorage.getItem('pgs_lang');
+        if (q === 'ko' || q === 'en') lang = q;
+        else if (s === 'ko' || s === 'en') lang = s;
+      } catch (e) {}
+      document.documentElement.lang = lang;
+    })();
+  </script>
   <style>
     /*
       Design concept — three distinct physical worlds considered:
@@ -45,11 +62,13 @@
       color: var(--ink);
     }
     body {
-      font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.58;
       -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: break-word;
       padding-bottom: calc(48px + env(safe-area-inset-bottom));
       overflow-x: hidden;
     }
@@ -58,11 +77,19 @@
       letter-spacing: 0.04em;
     }
     .serif-en {
-      font-family: "Bodoni Moda", Hahmlet, Georgia, serif;
+      font-family: "Bodoni Moda", "IBM Plex Sans KR", Georgia, serif;
       letter-spacing: -0.02em;
     }
     .serif-ko {
-      font-family: Hahmlet, Georgia, serif;
+      font-family: "IBM Plex Sans KR", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    /* Korean prose never splits mid-word on narrow screens */
+    .hero-sub, .section-title, .section-desc, .cap-title, .cap-body, .tpl-name, .tpl-desc,
+    .note-title, .note-panel, .channel-links a, .field label, .toast, .btn, .chip {
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
 
     /* Sticky hairline header */
@@ -138,6 +165,58 @@
       color: var(--ink);
       background: var(--bg-alt);
     }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    /* Language toggle: KO | EN pill */
+    .lang-toggle {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      height: 36px;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+    }
+    .lang-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      height: 28px;
+      min-width: 34px;
+      padding: 0 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .lang-btn:hover { color: var(--ink); }
+    .lang-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .lang-sep {
+      color: var(--ink-soft);
+      opacity: 0.45;
+      font-size: 11px;
+      line-height: 1;
+      margin: 0 1px;
+      user-select: none;
+    }
 
     /* Layout container */
     .wrap {
@@ -164,6 +243,7 @@
       font-weight: 500;
       line-height: 1.18;
     }
+    .section-title.serif-ko { font-weight: 600; }
     .section-desc {
       font-size: 15px;
       color: var(--ink-soft);
@@ -619,6 +699,16 @@
       justify-content: space-between;
       gap: 10px;
     }
+
+    @media (max-width: 560px) {
+      .topbar-inner { padding: 10px 18px; gap: 8px; }
+      .brand { font-size: 11px; letter-spacing: 0.1em; gap: 7px; }
+      .brand-mark { width: 16px; height: 16px; }
+      .nav { gap: 0; }
+      .nav a { font-size: 12px; padding: 8px 7px; }
+      .lang-toggle { height: 32px; padding: 2px; }
+      .lang-btn { height: 26px; min-width: 28px; padding: 0 5px; font-size: 10.5px; }
+    }
   </style>
 </head>
 <body>
@@ -632,12 +722,19 @@
         <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
         <span>Plain Grid Studio</span>
       </a>
-      <nav class="nav" aria-label="Primary">
-        <a href="#practice">Practice</a>
-        <a href="#templates">Templates</a>
-        <a href="#notes">Notes</a>
-        <a href="#contact">Contact</a>
-      </nav>
+      <div class="topbar-right">
+        <nav class="nav" aria-label="Primary">
+          <a href="#practice">Practice</a>
+          <a href="#templates">Templates</a>
+          <a href="#notes">Notes</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KO</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -647,13 +744,10 @@
       <div class="wrap hero-grid">
         <div>
           <h1 class="hero-title serif-en">Spatial Systems &amp; Editorial Presentation</h1>
-          <p class="hero-sub">
-            Seohyeon (Claire) Lee의 개인 스튜디오 겸 아카이브입니다.
-            복잡한 건축·인테리어 작업 과정을 정돈된 도면과 PPTX 프레젠테이션 시스템으로 기록합니다.
-          </p>
+          <p class="hero-sub" data-ko="Seohyeon (Claire) Lee의 개인 스튜디오 겸 아카이브입니다. 복잡한 건축·인테리어 작업 과정을 정돈된 도면과 PPTX 프레젠테이션 시스템으로 기록합니다." data-en="The personal studio and archive of Seohyeon (Claire) Lee. Complex architecture and interior work is documented as orderly drawings and PPTX presentation systems.">The personal studio and archive of Seohyeon (Claire) Lee. Complex architecture and interior work is documented as orderly drawings and PPTX presentation systems.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#templates">템플릿 보기</a>
-            <a class="btn btn-ghost" href="#contact">협업·문의</a>
+            <a class="btn btn-primary" href="#templates" data-ko="템플릿 보기" data-en="View Templates">View Templates</a>
+            <a class="btn btn-ghost" href="#contact" data-ko="협업·문의" data-en="Collaborate / Inquire">Collaborate / Inquire</a>
           </div>
         </div>
         <figure class="hero-frame">
@@ -671,11 +765,8 @@
       <div class="wrap">
         <div class="section-head">
           <span class="index-label mono">01 / PRACTICE</span>
-          <h2 class="section-title serif-ko">화려함보다, 현장에서 바로 읽히는 구조.</h2>
-          <p class="section-desc">
-            Seohyeon (Claire) Lee의 건축·인테리어 BIM 실무 경험을 바탕으로,
-            설명 없이도 논리가 보이는 레이아웃과 협업 문서를 만듭니다.
-          </p>
+          <h2 class="section-title serif-ko" data-ko="화려함보다, 현장에서 바로 읽히는 구조." data-en="Structure that reads on site, before ornament.">Structure that reads on site, before ornament.</h2>
+          <p class="section-desc" data-ko="Seohyeon (Claire) Lee의 건축·인테리어 BIM 실무 경험을 바탕으로, 설명 없이도 논리가 보이는 레이아웃과 협업 문서를 만듭니다." data-en="Built on hands-on architecture and interior BIM experience, these are layouts and coordination documents whose logic reads without explanation.">Built on hands-on architecture and interior BIM experience, these are layouts and coordination documents whose logic reads without explanation.</p>
         </div>
 
         <div class="practice-grid">
@@ -687,21 +778,21 @@
               <span class="cap-num mono">01</span>
               <div>
                 <div class="cap-title">Architecture &amp; Interior BIM</div>
-                <div class="cap-body">Revit 기반 건축·인테리어 모델링, Scan-to-BIM 정합성 검토, 도면·수량 기준 정돈.</div>
+                <div class="cap-body" data-ko="Revit 기반 건축·인테리어 모델링, Scan-to-BIM 정합성 검토, 도면·수량 기준 정돈." data-en="Revit-based architectural and interior modeling, Scan-to-BIM fit checks, and tidy drawing and quantity standards.">Revit-based architectural and interior modeling, Scan-to-BIM fit checks, and tidy drawing and quantity standards.</div>
               </div>
             </div>
             <div class="cap-item">
               <span class="cap-num mono">02</span>
               <div>
                 <div class="cap-title">Coordination &amp; Visual QC</div>
-                <div class="cap-body">Navisworks 간섭 체크 리포트, 다인 협업 시트 정리, 의사결정 시간을 줄이는 시각 자료.</div>
+                <div class="cap-body" data-ko="Navisworks 간섭 체크 리포트, 다인 협업 시트 정리, 의사결정 시간을 줄이는 시각 자료." data-en="Navisworks clash reports, multi-team coordination sheets, and visuals that shorten decision time.">Navisworks clash reports, multi-team coordination sheets, and visuals that shorten decision time.</div>
               </div>
             </div>
             <div class="cap-item">
               <span class="cap-num mono">03</span>
               <div>
                 <div class="cap-title">Presentation Deck Systems</div>
-                <div class="cap-body">InDesign 없이 PPTX만으로 바로 고쳐 쓰는 포트폴리오·피치덱·B2B 제안서 그리드.</div>
+                <div class="cap-body" data-ko="InDesign 없이 PPTX만으로 바로 고쳐 쓰는 포트폴리오·피치덱·B2B 제안서 그리드." data-en="Portfolio, pitch deck, and B2B proposal grids you can edit directly in PowerPoint — no InDesign.">Portfolio, pitch deck, and B2B proposal grids you can edit directly in PowerPoint — no InDesign.</div>
               </div>
             </div>
           </div>
@@ -714,18 +805,15 @@
       <div class="wrap">
         <div class="section-head">
           <span class="index-label mono">02 / TEMPLATE LIBRARY</span>
-          <h2 class="section-title serif-ko">직접 써서 정돈한 PPTX 시스템.</h2>
-          <p class="section-desc">
-            글로벌 Gumroad 라인업, 국내 크몽 라이브 템플릿, 그리고 곧 공개될 신규 2종입니다.
-            원하는 단계만 골라 바로 열어 볼 수 있어요.
-          </p>
+          <h2 class="section-title serif-ko" data-ko="직접 써서 정돈한 PPTX 시스템." data-en="PPTX systems refined through actual use.">PPTX systems refined through actual use.</h2>
+          <p class="section-desc" data-ko="글로벌 Gumroad 라인업, 국내 크몽 라이브 템플릿, 그리고 곧 공개될 신규 2종입니다. 원하는 단계만 골라 바로 열어 볼 수 있어요." data-en="A global Gumroad line, live templates on Kmong for Korea, and two new decks coming soon. Pick the stage you need and open it right away.">A global Gumroad line, live templates on Kmong for Korea, and two new decks coming soon. Pick the stage you need and open it right away.</p>
         </div>
 
-        <div class="filter-row" role="tablist" aria-label="Template category filter">
-          <button class="chip active" type="button" data-filter="all">전체 (8)</button>
-          <button class="chip" type="button" data-filter="free">무료 샘플</button>
-          <button class="chip" type="button" data-filter="portfolio">포트폴리오</button>
-          <button class="chip" type="button" data-filter="pitch">피치덱 · B2B</button>
+        <div class="filter-row" role="tablist" aria-label="Template category filter" data-ko-aria="템플릿 카테고리 필터" data-en-aria="Template category filter">
+          <button class="chip active" type="button" data-filter="all" data-ko="전체 (8)" data-en="All (8)">All (8)</button>
+          <button class="chip" type="button" data-filter="free" data-ko="무료 샘플" data-en="Free Sample">Free Sample</button>
+          <button class="chip" type="button" data-filter="portfolio" data-ko="포트폴리오" data-en="Portfolio">Portfolio</button>
+          <button class="chip" type="button" data-filter="pitch" data-ko="피치덱 · B2B" data-en="Pitch Deck · B2B">Pitch Deck · B2B</button>
         </div>
 
         <div class="template-grid" id="templateGrid">
@@ -741,12 +829,12 @@
                   <span class="tpl-price mono">$0+</span>
                 </div>
                 <div class="tpl-meta mono">PPTX · EN · GUMROAD</div>
-                <p class="tpl-desc">본격 구매 전에 마스터 그리드와 여백 감각을 먼저 체험하는 2장 무료 샘플.</p>
+                <p class="tpl-desc" data-ko="본격 구매 전에 마스터 그리드와 여백 감각을 먼저 체험하는 2장 무료 샘플." data-en="A free 2-slide sample to try the master grid and spacing before you buy.">A free 2-slide sample to try the master grid and spacing before you buy.</p>
               </div>
             </div>
             <div class="tpl-foot">
               <span class="tpl-status mono">PUBLISHED</span>
-              <a class="tpl-link" href="https://pearllee1.gumroad.com/l/swfvok">열어 보기</a>
+              <a class="tpl-link" href="https://pearllee1.gumroad.com/l/swfvok" data-ko="열어 보기" data-en="Open">Open</a>
             </div>
           </article>
 
@@ -762,19 +850,19 @@
                   <span class="tpl-price mono">$19</span>
                 </div>
                 <div class="tpl-meta mono">6 SLIDES · PPTX · KO / EN</div>
-                <p class="tpl-desc">실무 핵심 역량 1~2개만 빠르게 추려 보여 주는 컴팩트 6장 포트폴리오. 영문본은 Gumroad, 국문·영문 세트는 크몽에 있습니다.</p>
+                <p class="tpl-desc" data-ko="실무 핵심 역량 1~2개만 빠르게 추려 보여 주는 컴팩트 6장 포트폴리오. 영문본은 Gumroad, 국문·영문 세트는 크몽에 있습니다." data-en="A compact 6-slide portfolio that shows just one or two core strengths at a glance. English edition on Gumroad; KO/EN set on Kmong.">A compact 6-slide portfolio that shows just one or two core strengths at a glance. English edition on Gumroad; KO/EN set on Kmong.</p>
               </div>
             </div>
             <div>
               <div class="tpl-live">
                 <a class="tpl-live-link" href="https://kmong.com/gig/986736">
                   <span class="tpl-status tpl-status-live mono">LIVE ON KMONG</span>
-                  <span class="tpl-live-price mono">₩29,000 · 보기 ↗</span>
+                  <span class="tpl-live-price mono" data-ko="₩29,000 · 보기 ↗" data-en="₩29,000 · View ↗">₩29,000 · View ↗</span>
                 </a>
               </div>
               <div class="tpl-foot">
                 <span class="tpl-status mono">PUBLISHED</span>
-                <a class="tpl-link" href="https://pearllee1.gumroad.com/l/klmrrz">열어 보기</a>
+                <a class="tpl-link" href="https://pearllee1.gumroad.com/l/klmrrz" data-ko="열어 보기" data-en="Open">Open</a>
               </div>
             </div>
           </article>
@@ -791,12 +879,12 @@
                   <span class="tpl-price mono">$24</span>
                 </div>
                 <div class="tpl-meta mono">12 SLIDES · PPTX · EN</div>
-                <p class="tpl-desc">신입·주니어 건축 디자이너가 레이아웃 고민 없이 프로젝트 3~4건을 정리하는 12장.</p>
+                <p class="tpl-desc" data-ko="신입·주니어 건축 디자이너가 레이아웃 고민 없이 프로젝트 3~4건을 정리하는 12장." data-en="12 slides for junior architectural designers to lay out three or four projects without wrestling with the layout.">12 slides for junior architectural designers to lay out three or four projects without wrestling with the layout.</p>
               </div>
             </div>
             <div class="tpl-foot">
               <span class="tpl-status mono">PUBLISHED</span>
-              <a class="tpl-link" href="https://pearllee1.gumroad.com/l/mgwtto">열어 보기</a>
+              <a class="tpl-link" href="https://pearllee1.gumroad.com/l/mgwtto" data-ko="열어 보기" data-en="Open">Open</a>
             </div>
           </article>
 
@@ -812,12 +900,12 @@
                   <span class="tpl-price mono">$35</span>
                 </div>
                 <div class="tpl-meta mono">20 SLIDES · PPTX · EN</div>
-                <p class="tpl-desc">공간·인테리어·BIM 경력자를 위한 20장 풀 시스템. 케이스 스터디 중심 구성.</p>
+                <p class="tpl-desc" data-ko="공간·인테리어·BIM 경력자를 위한 20장 풀 시스템. 케이스 스터디 중심 구성." data-en="A full 20-slide system for spatial, interior, and BIM professionals, built around case studies.">A full 20-slide system for spatial, interior, and BIM professionals, built around case studies.</p>
               </div>
             </div>
             <div class="tpl-foot">
               <span class="tpl-status mono">PUBLISHED</span>
-              <a class="tpl-link" href="https://pearllee1.gumroad.com/l/xsbxso">열어 보기</a>
+              <a class="tpl-link" href="https://pearllee1.gumroad.com/l/xsbxso" data-ko="열어 보기" data-en="Open">Open</a>
             </div>
           </article>
 
@@ -833,12 +921,12 @@
                   <span class="tpl-price mono">$39</span>
                 </div>
                 <div class="tpl-meta mono">15 SLIDES · PPTX · EN</div>
-                <p class="tpl-desc">작은 스튜디오·파운더가 투자·제안·정부지원 발표에 바로 쓰는 15장 피치덱.</p>
+                <p class="tpl-desc" data-ko="작은 스튜디오·파운더가 투자·제안·정부지원 발표에 바로 쓰는 15장 피치덱." data-en="A 15-slide pitch deck for small studios and founders — ready for investor, proposal, and grant presentations.">A 15-slide pitch deck for small studios and founders — ready for investor, proposal, and grant presentations.</p>
               </div>
             </div>
             <div class="tpl-foot">
               <span class="tpl-status mono">PUBLISHED</span>
-              <a class="tpl-link" href="https://pearllee1.gumroad.com/l/wvrkkv">열어 보기</a>
+              <a class="tpl-link" href="https://pearllee1.gumroad.com/l/wvrkkv" data-ko="열어 보기" data-en="Open">Open</a>
             </div>
           </article>
 
@@ -850,16 +938,16 @@
               </div>
               <div class="tpl-body">
                 <div class="tpl-top">
-                  <h3 class="tpl-name">B2B 수주·입찰 제안서 30</h3>
+                  <h3 class="tpl-name" data-ko="B2B 수주·입찰 제안서 30" data-en="B2B Bid &amp; Proposal Master 30">B2B Bid &amp; Proposal Master 30</h3>
                   <span class="tpl-price mono">₩79,000~</span>
                 </div>
                 <div class="tpl-meta mono">30 SLIDES · PPTX · KMONG</div>
-                <p class="tpl-desc">네이티브 차트 포함 6부 30장 국문 수주·입찰 마스터 덱. 크몽 승인 연계 공개 예정.</p>
+                <p class="tpl-desc" data-ko="네이티브 차트 포함 6부 30장 국문 수주·입찰 마스터 덱. 크몽 승인 연계 공개 예정." data-en="A 30-slide Korean bid and tender master deck with native charts across six parts. Releasing on Kmong once approved.">A 30-slide Korean bid and tender master deck with native charts across six parts. Releasing on Kmong once approved.</p>
               </div>
             </div>
             <div class="tpl-foot">
               <span class="tpl-status mono">COMING SOON</span>
-              <a class="tpl-link" href="mailto:l.pearllee22@gmail.com?subject=%5BPlain%20Grid%20Studio%5D%20B2B%20%EC%A0%9C%EC%95%88%EC%84%9C%2030%EC%9E%A5%20%EC%B6%9C%EC%8B%9C%20%EB%AC%B8%EC%9D%98">출시 문의</a>
+              <a class="tpl-link" href="mailto:l.pearllee22@gmail.com?subject=%5BPlain%20Grid%20Studio%5D%20B2B%20%EC%A0%9C%EC%95%88%EC%84%9C%2030%EC%9E%A5%20%EC%B6%9C%EC%8B%9C%20%EB%AC%B8%EC%9D%98" data-ko="출시 문의" data-en="Ask about release">Ask about release</a>
             </div>
           </article>
 
@@ -875,12 +963,12 @@
                   <span class="tpl-price mono">₩39,000 / $29</span>
                 </div>
                 <div class="tpl-meta mono">12 SLIDES · PPTX · EN / KO</div>
-                <p class="tpl-desc">자재·가구·조명 무드보드와 FF&amp;E 스케줄, 컬러 팔레트를 한 덱으로 묶은 12장 인테리어 제안서. 16:9 PPTX.</p>
+                <p class="tpl-desc" data-ko="자재·가구·조명 무드보드와 FF&amp;E 스케줄, 컬러 팔레트를 한 덱으로 묶은 12장 인테리어 제안서. 16:9 PPTX." data-en="A 12-slide interior proposal that gathers material, furniture, and lighting moodboards with an FF&amp;E schedule and color palettes. 16:9 PPTX.">A 12-slide interior proposal that gathers material, furniture, and lighting moodboards with an FF&amp;E schedule and color palettes. 16:9 PPTX.</p>
               </div>
             </div>
             <div class="tpl-foot">
               <span class="tpl-status mono">COMING SOON</span>
-              <a class="tpl-link" href="mailto:l.pearllee22@gmail.com?subject=%5BPlain%20Grid%20Studio%5D%20Interior%20FF%26E%20Moodboard%20Deck%20%EC%B6%9C%EC%8B%9C%20%EB%AC%B8%EC%9D%98">출시 문의</a>
+              <a class="tpl-link" href="mailto:l.pearllee22@gmail.com?subject=%5BPlain%20Grid%20Studio%5D%20Interior%20FF%26E%20Moodboard%20Deck%20%EC%B6%9C%EC%8B%9C%20%EB%AC%B8%EC%9D%98" data-ko="출시 문의" data-en="Ask about release">Ask about release</a>
             </div>
           </article>
 
@@ -896,12 +984,12 @@
                   <span class="tpl-price mono">₩49,000 / $35</span>
                 </div>
                 <div class="tpl-meta mono">12 SLIDES · PPTX · LOD 300 / 350</div>
-                <p class="tpl-desc">Scan-to-BIM 전후 비교, LOD 300/350 범위표, Navisworks 간섭 로그까지 실무 기록으로 엮은 12장. NDA-safe 익명화 프레임.</p>
+                <p class="tpl-desc" data-ko="Scan-to-BIM 전후 비교, LOD 300/350 범위표, Navisworks 간섭 로그까지 실무 기록으로 엮은 12장. NDA-safe 익명화 프레임." data-en="12 slides drawn from real project records — before/after Scan-to-BIM, LOD 300/350 scope tables, and Navisworks clash logs. NDA-safe, anonymized frames.">12 slides drawn from real project records — before/after Scan-to-BIM, LOD 300/350 scope tables, and Navisworks clash logs. NDA-safe, anonymized frames.</p>
               </div>
             </div>
             <div class="tpl-foot">
               <span class="tpl-status mono">COMING SOON</span>
-              <a class="tpl-link" href="mailto:l.pearllee22@gmail.com?subject=%5BPlain%20Grid%20Studio%5D%20BIM%20%26%20Revit%20Practice%20Deck%20%EC%B6%9C%EC%8B%9C%20%EB%AC%B8%EC%9D%98">출시 문의</a>
+              <a class="tpl-link" href="mailto:l.pearllee22@gmail.com?subject=%5BPlain%20Grid%20Studio%5D%20BIM%20%26%20Revit%20Practice%20Deck%20%EC%B6%9C%EC%8B%9C%20%EB%AC%B8%EC%9D%98" data-ko="출시 문의" data-en="Ask about release">Ask about release</a>
             </div>
           </article>
         </div>
@@ -913,47 +1001,36 @@
       <div class="wrap">
         <div class="section-head">
           <span class="index-label mono">03 / PUBLIC NOTES</span>
-          <h2 class="section-title serif-ko">완성담 대신, 정리하며 배운 짧은 기록.</h2>
-          <p class="section-desc">
-            거창한 전문가 흉내 대신 실제로 부딪히고 다듬은 과정을 3줄씩 남겨 두는 공간이에요.
-          </p>
+          <h2 class="section-title serif-ko" data-ko="완성담 대신, 정리하며 배운 짧은 기록." data-en="Short notes on what I learned while tidying up — not success stories.">Short notes on what I learned while tidying up — not success stories.</h2>
+          <p class="section-desc" data-ko="거창한 전문가 흉내 대신 실제로 부딪히고 다듬은 과정을 3줄씩 남겨 두는 공간이에요." data-en="A place for three-line notes on what I actually ran into and refined, instead of posing as an expert.">A place for three-line notes on what I actually ran into and refined, instead of posing as an expert.</p>
         </div>
 
         <div class="notes-list">
           <div class="note-row open">
             <button class="note-btn" type="button" aria-expanded="true">
               <span class="note-date mono">2026.12</span>
-              <span class="note-title">장식을 덜어낼수록 실무자의 판단이 먼저 보인다</span>
+              <span class="note-title" data-ko="장식을 덜어낼수록 실무자의 판단이 먼저 보인다" data-en="Strip away decoration, and the practitioner's judgment shows first.">Strip away decoration, and the practitioner's judgment shows first.</span>
               <span class="note-plus" aria-hidden="true">+</span>
             </button>
-            <div class="note-panel">
-              포트폴리오나 제안서가 막힐 때는 색을 더할 때가 아니라 그리드를 4칸에서 2칸으로 줄일 때가 많더라고요.
-              말하고 싶은 핵심 숫자 1개, 도면 1장, 결론 1줄만 남겨도 읽는 사람의 속도가 달라졌어요.
-            </div>
+            <div class="note-panel" data-ko="포트폴리오나 제안서가 막힐 때는 색을 더할 때가 아니라 그리드를 4칸에서 2칸으로 줄일 때가 많더라고요. 말하고 싶은 핵심 숫자 1개, 도면 1장, 결론 1줄만 남겨도 읽는 사람의 속도가 달라졌어요." data-en="When a portfolio or proposal stalls, the answer is often not more color but fewer columns — four down to two. Leave only one key number, one drawing, and one concluding line, and the reader's pace changes.">When a portfolio or proposal stalls, the answer is often not more color but fewer columns — four down to two. Leave only one key number, one drawing, and one concluding line, and the reader's pace changes.</div>
           </div>
 
           <div class="note-row">
             <button class="note-btn" type="button" aria-expanded="false">
               <span class="note-date mono">2026.12</span>
-              <span class="note-title">InDesign 없이 PPTX로 끝내는 이유</span>
+              <span class="note-title" data-ko="InDesign 없이 PPTX로 끝내는 이유" data-en="Why I finish in PPTX, no InDesign">Why I finish in PPTX, no InDesign</span>
               <span class="note-plus" aria-hidden="true">+</span>
             </button>
-            <div class="note-panel">
-              결국 클라이언트도, 팀원도 마지막엔 PowerPoint를 열어요.
-              직접 수정하고 바로 공유할 수 있는 마스터 구조를 만드는 게 가장 실용적이었습니다.
-            </div>
+            <div class="note-panel" data-ko="결국 클라이언트도, 팀원도 마지막엔 PowerPoint를 열어요. 직접 수정하고 바로 공유할 수 있는 마스터 구조를 만드는 게 가장 실용적이었습니다." data-en="In the end, clients and teammates both open PowerPoint. Building a master structure they can edit and share directly has been the most practical route.">In the end, clients and teammates both open PowerPoint. Building a master structure they can edit and share directly has been the most practical route.</div>
           </div>
 
           <div class="note-row">
             <button class="note-btn" type="button" aria-expanded="false">
               <span class="note-date mono">2026.12</span>
-              <span class="note-title">다음 챕터를 준비하며 기록하는 작은 실험들</span>
+              <span class="note-title" data-ko="다음 챕터를 준비하며 기록하는 작은 실험들" data-en="Small experiments logged while preparing the next chapter">Small experiments logged while preparing the next chapter</span>
               <span class="note-plus" aria-hidden="true">+</span>
             </button>
-            <div class="note-panel">
-              아직 다 이루지 않은 이야기를 성공담으로 포장하지 않고,
-              지금 만들고 있는 템플릿·영문 포트폴리오·BIM 루틴 그대로를 정직하게 쌓아 가고 있습니다.
-            </div>
+            <div class="note-panel" data-ko="아직 다 이루지 않은 이야기를 성공담으로 포장하지 않고, 지금 만들고 있는 템플릿·영문 포트폴리오·BIM 루틴 그대로를 정직하게 쌓아 가고 있습니다." data-en="Rather than dressing unfinished work as a success story, I am honestly stacking up what I am building right now — templates, an English portfolio, a BIM routine.">Rather than dressing unfinished work as a success story, I am honestly stacking up what I am building right now — templates, an English portfolio, a BIM routine.</div>
           </div>
         </div>
       </div>
@@ -964,7 +1041,7 @@
       <div class="wrap">
         <div class="section-head">
           <span class="index-label mono">04 / CHANNELS &amp; CONTACT</span>
-          <h2 class="section-title serif-ko">가볍게 들르실 수 있는 곳들.</h2>
+          <h2 class="section-title serif-ko" data-ko="가볍게 들르실 수 있는 곳들." data-en="Places you are welcome to drop by.">Places you are welcome to drop by.</h2>
         </div>
 
         <div class="contact-grid">
@@ -993,28 +1070,28 @@
             </div>
             <p class="aside-note">
               <span class="mono">NOTION TEMPLATE</span>
-              <a href="https://kmong.com/gig/986448">온결 · 루틴 노트 ↗</a>
+              <a href="https://kmong.com/gig/986448" data-ko="온결 · 루틴 노트 ↗" data-en="On-gyeol · Routine Note ↗">On-gyeol · Routine Note ↗</a>
             </p>
           </div>
 
           <form class="form-box" id="inquiryForm">
             <div class="field">
-              <label for="inqName">이름 / 팀</label>
-              <input id="inqName" type="text" placeholder="예: 홍길동 / Studio A" />
+              <label for="inqName" data-ko="이름 / 팀" data-en="Name / Team">Name / Team</label>
+              <input id="inqName" type="text" placeholder="e.g. Alex Kim / Studio A" data-ko-ph="예: 홍길동 / Studio A" data-en-ph="e.g. Alex Kim / Studio A" />
             </div>
             <div class="field">
-              <label for="inqType">문의 유형</label>
+              <label for="inqType" data-ko="문의 유형" data-en="Inquiry type">Inquiry type</label>
               <select id="inqType">
-                <option value="template">템플릿 · 커스텀 덱</option>
-                <option value="bim">BIM · 시각화 협업</option>
-                <option value="coffee">가벼운 인사</option>
+                <option value="template" data-ko="템플릿 · 커스텀 덱" data-en="Template · Custom deck">Template · Custom deck</option>
+                <option value="bim" data-ko="BIM · 시각화 협업" data-en="BIM · Visualization">BIM · Visualization</option>
+                <option value="coffee" data-ko="가벼운 인사" data-en="A quick hello">A quick hello</option>
               </select>
             </div>
             <div class="field">
-              <label for="inqMsg">메시지</label>
-              <textarea id="inqMsg" placeholder="궁금한 점이나 프로젝트 개요를 가볍게 적어 주세요."></textarea>
+              <label for="inqMsg" data-ko="메시지" data-en="Message">Message</label>
+              <textarea id="inqMsg" placeholder="Share a question or a short project outline." data-ko-ph="궁금한 점이나 프로젝트 개요를 가볍게 적어 주세요." data-en-ph="Share a question or a short project outline."></textarea>
             </div>
-            <button class="btn btn-primary" type="submit" style="width: 100%;">이메일로 문의 보내기</button>
+            <button class="btn btn-primary" type="submit" style="width: 100%;" data-ko="이메일로 문의 보내기" data-en="Send inquiry by email">Send inquiry by email</button>
             <div class="toast" id="toast" role="status"></div>
           </form>
         </div>
@@ -1053,18 +1130,84 @@
       });
     });
 
+    // Language: EN default, KO | EN toggle. Priority: ?lang= > localStorage(pgs_lang) > 'en'
+    const I18N = {
+      en: {
+        visitor: 'Visitor',
+        defaultMsg: 'Hello, I have a quick question.',
+        nameLabel: 'Name / Team',
+        typeLabel: 'Inquiry type',
+        toast: 'Opening your email app. If nothing opens, write to l.pearllee22@gmail.com directly.'
+      },
+      ko: {
+        visitor: '방문자',
+        defaultMsg: '안녕하세요, 가볍게 문의드립니다.',
+        nameLabel: '이름/팀',
+        typeLabel: '문의 유형',
+        toast: '이메일 앱을 열고 있어요. 혹시 열리지 않으면 왼쪽 l.pearllee22@gmail.com 으로 바로 보내 주세요.'
+      }
+    };
+    let currentLang = document.documentElement.lang === 'ko' ? 'ko' : 'en';
+
+    function applyLang(lang) {
+      const isKo = lang === 'ko';
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-ko]').forEach((el) => {
+        const val = el.getAttribute(isKo ? 'data-ko' : 'data-en');
+        if (val !== null) el.textContent = val;
+      });
+      document.querySelectorAll('[data-ko-ph]').forEach((el) => {
+        const val = el.getAttribute(isKo ? 'data-ko-ph' : 'data-en-ph');
+        if (val !== null) el.setAttribute('placeholder', val);
+      });
+      document.querySelectorAll('[data-ko-aria]').forEach((el) => {
+        const val = el.getAttribute(isKo ? 'data-ko-aria' : 'data-en-aria');
+        if (val !== null) el.setAttribute('aria-label', val);
+      });
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
+      });
+    }
+
+    function initialLang() {
+      const q = new URLSearchParams(location.search).get('lang');
+      if (q === 'ko' || q === 'en') return q;
+      try {
+        const s = localStorage.getItem('pgs_lang');
+        if (s === 'ko' || s === 'en') return s;
+      } catch (e) {}
+      return 'en';
+    }
+
+    applyLang(initialLang());
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        applyLang(lang);
+        try { localStorage.setItem('pgs_lang', lang); } catch (e) {}
+        try {
+          const url = new URL(location.href);
+          url.searchParams.set('lang', lang);
+          history.replaceState(null, '', url.pathname + url.search + url.hash);
+        } catch (e) {}
+      });
+    });
+
     // Direct mailto inquiry compose (real email app launch)
     const form = document.getElementById('inquiryForm');
     const toast = document.getElementById('toast');
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('inqName').value.trim() || '방문자';
+      const t = I18N[currentLang] || I18N.en;
+      const name = document.getElementById('inqName').value.trim() || t.visitor;
       const typeEl = document.getElementById('inqType');
       const typeLabel = typeEl.options[typeEl.selectedIndex].text;
-      const msg = document.getElementById('inqMsg').value.trim() || '안녕하세요, 가볍게 문의드립니다.';
+      const msg = document.getElementById('inqMsg').value.trim() || t.defaultMsg;
       const subject = encodeURIComponent(`[Plain Grid Studio] ${typeLabel} — ${name}`);
-      const body = encodeURIComponent(`이름/팀: ${name}\n문의 유형: ${typeLabel}\n\n${msg}`);
-      toast.textContent = '이메일 앱을 열고 있어요. 혹시 열리지 않으면 왼쪽 l.pearllee22@gmail.com 으로 바로 보내 주세요.';
+      const body = encodeURIComponent(`${t.nameLabel}: ${name}\n${t.typeLabel}: ${typeLabel}\n\n${msg}`);
+      toast.textContent = t.toast;
       toast.classList.add('show');
       window.location.href = `mailto:l.pearllee22@gmail.com?subject=${subject}&body=${body}`;
     });
