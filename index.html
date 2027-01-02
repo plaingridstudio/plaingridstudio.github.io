@@ -555,38 +555,99 @@
     }
 
     /* Section 03: Public Notes */
+    .notes-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .note-chip {
+      min-height: 44px;
+      padding: 0 16px;
+      font-size: 13px;
+      font-family: inherit;
+      background: transparent;
+      color: var(--ink-soft);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .note-chip:hover { color: var(--ink); }
+    .note-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 500;
+    }
+    .note-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .notes-list {
       border-top: 1px solid var(--line);
     }
     .note-row {
       border-bottom: 1px solid var(--line);
     }
+    .note-row[hidden] { display: none; }
     .note-btn {
       width: 100%;
       background: none;
       border: 0;
       color: var(--ink);
       text-align: left;
-      padding: 18px 0;
+      padding: 16px 0;
       cursor: pointer;
       display: grid;
-      grid-template-columns: 76px 1fr 24px;
-      gap: 12px;
-      align-items: baseline;
+      grid-template-columns: minmax(0, 1fr) 24px;
+      grid-template-areas: "head plus" "title plus";
+      row-gap: 6px;
+      column-gap: 12px;
+      align-items: start;
       min-height: 60px;
       font-family: inherit;
     }
-    .note-date {
+    @media (min-width: 760px) {
+      .note-btn {
+        grid-template-columns: 286px minmax(0, 1fr) 24px;
+        grid-template-areas: "head title plus";
+        align-items: baseline;
+        column-gap: 16px;
+        padding: 18px 0;
+      }
+    }
+    .note-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .note-head {
+      grid-area: head;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 12px;
       font-size: 12px;
       color: var(--ink-soft);
     }
+    .note-date { white-space: nowrap; }
+    .note-no { white-space: nowrap; }
+    .note-tag {
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      line-height: 1.2;
+      padding: 3px 7px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      color: var(--ink-soft);
+      background: var(--surface);
+      white-space: nowrap;
+    }
     .note-title {
+      grid-area: title;
       font-size: 16px;
       font-weight: 500;
       line-height: 1.4;
     }
     .note-plus {
+      grid-area: plus;
       font-size: 18px;
+      line-height: 1.2;
       color: var(--ink-soft);
       text-align: right;
       transition: transform 0.2s ease;
@@ -595,17 +656,23 @@
       transform: rotate(45deg);
     }
     .note-panel {
-      display: none;
-      padding: 0 0 20px 0;
-      font-size: 14px;
-      color: var(--ink-soft);
-      max-width: 680px;
-    }
-    @media (min-width: 680px) {
-      .note-panel { padding-left: 88px; }
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
     }
     .note-row.open .note-panel {
-      display: block;
+      grid-template-rows: 1fr;
+    }
+    .note-panel-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    .note-text {
+      padding: 0 0 22px 0;
+      font-size: 14px;
+      line-height: 1.68;
+      color: var(--ink-soft);
+      max-width: 680px;
     }
 
     /* Section 04: Channels & Contact */
@@ -709,6 +776,219 @@
       .lang-toggle { height: 32px; padding: 2px; }
       .lang-btn { height: 26px; min-width: 28px; padding: 0 5px; font-size: 10.5px; }
     }
+
+    /* ── v5.0 additions ─────────────────────────────────── */
+    .meth-title, .meth-body, .note-text, .spec-title, .spec-meta, .spec-fact dd,
+    .spec-fit li, .spec-foot-note, .spec-actions .btn, .log-note {
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    /* Card spec trigger */
+    .tpl-card { cursor: pointer; }
+    .tpl-card:hover, .tpl-card:focus-within { border-color: var(--ink-soft); }
+    .tpl-foot-links { display: inline-flex; align-items: center; gap: 14px; }
+    .tpl-spec-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      background: none;
+      border: 0;
+      padding: 0;
+      font-family: inherit;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .tpl-spec-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    /* 03 Methodology */
+    .meth-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--line);
+    }
+    .meth-item {
+      padding: 20px 0 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    .meth-item:last-child { border-bottom: 0; padding-bottom: 2px; }
+    @media (min-width: 840px) {
+      .meth-grid { grid-template-columns: repeat(3, 1fr); }
+      .meth-item { border-bottom: 0; border-right: 1px solid var(--line); padding: 24px 28px 6px 0; }
+      .meth-item + .meth-item { padding-left: 28px; }
+      .meth-item:last-child { border-right: 0; padding-right: 0; }
+    }
+    .meth-title {
+      font-family: "Bodoni Moda", "IBM Plex Sans KR", Georgia, serif;
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .meth-num {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin-right: 6px;
+      vertical-align: 2px;
+    }
+    .meth-body {
+      font-size: 14px;
+      color: var(--ink-soft);
+      max-width: 300px;
+    }
+
+    /* 06 Changelog */
+    .log-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1px solid var(--line);
+    }
+    .log-table th {
+      text-align: left;
+      font-weight: 500;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      padding: 10px 12px 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .log-table td {
+      vertical-align: top;
+      padding: 13px 12px 13px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .log-ver {
+      width: 200px;
+      white-space: nowrap;
+      font-size: 12px;
+      color: var(--ink);
+    }
+    .log-note {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+    @media (max-width: 620px) {
+      .log-table thead { display: none; }
+      .log-table, .log-table tbody, .log-table tr, .log-table td { display: block; width: 100%; }
+      .log-table tr { border-bottom: 1px solid var(--line); padding: 12px 0; }
+      .log-table td { border-bottom: 0; padding: 2px 0; }
+      .log-ver { width: auto; margin-bottom: 4px; }
+    }
+
+    /* Template spec modal */
+    .spec-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 22px 14px calc(22px + env(safe-area-inset-bottom));
+      background: rgba(17, 16, 13, 0.58);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .spec-backdrop[hidden] { display: none; }
+    .spec-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      margin: auto;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      animation: specIn 0.18s ease;
+    }
+    .spec-dialog:focus { outline: none; }
+    @keyframes specIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+    .spec-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 8px 6px 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    .spec-bar-label { font-size: 11px; letter-spacing: 0.1em; color: var(--ink-soft); }
+    .spec-close {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      width: 42px;
+      height: 42px;
+      font-size: 26px;
+      line-height: 1;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+    }
+    .spec-close:hover { background: var(--bg-alt); }
+    .spec-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .spec-body { padding: 22px 20px 24px; }
+    @media (min-width: 640px) { .spec-body { padding: 28px 30px 30px; } }
+    .spec-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .spec-title { font-size: clamp(21px, 3.4vw, 27px); line-height: 1.22; font-weight: 600; }
+    .spec-meta { font-size: 11px; color: var(--ink-soft); margin-top: 8px; letter-spacing: 0.08em; }
+    .spec-price { font-size: 15px; font-weight: 500; color: var(--accent); white-space: nowrap; padding-top: 4px; }
+    .spec-status-row { margin-top: 16px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .spec-facts {
+      margin-top: 16px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 600px) { .spec-facts { grid-template-columns: 1fr 1fr; column-gap: 26px; } }
+    .spec-fact {
+      display: grid;
+      grid-template-columns: 104px minmax(0, 1fr);
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .spec-fact dt { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); padding-top: 3px; }
+    .spec-fact dd { font-size: 13px; line-height: 1.45; color: var(--ink); }
+    .spec-fit { margin-top: 22px; display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 600px) { .spec-fit { grid-template-columns: 1fr 1fr; gap: 24px; } }
+    .spec-h {
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .spec-fit ul { list-style: none; }
+    .spec-fit li {
+      position: relative;
+      padding: 9px 0 9px 16px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line);
+    }
+    .spec-fit li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+    .spec-actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .spec-actions .btn { flex: 1 1 210px; min-height: 44px; padding: 0 14px; font-size: 13px; text-align: center; }
+    .spec-actions [hidden] { display: none !important; }
+    .spec-foot-note { margin-top: 16px; font-size: 10.5px; line-height: 1.55; color: var(--ink-soft); }
+    body.spec-open { overflow: hidden; }
   </style>
 </head>
 <body>
@@ -726,8 +1006,10 @@
         <nav class="nav" aria-label="Primary">
           <a href="#practice">Practice</a>
           <a href="#templates">Templates</a>
+          <a href="#methodology">Methodology</a>
           <a href="#notes">Notes</a>
           <a href="#contact">Contact</a>
+          <a href="#log">Log</a>
         </nav>
         <div class="lang-toggle" role="group" aria-label="Language">
           <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KO</button>
@@ -818,7 +1100,7 @@
 
         <div class="template-grid" id="templateGrid">
           <!-- Free Sample -->
-          <article class="tpl-card" data-cat="free portfolio">
+          <article class="tpl-card" data-cat="free portfolio" data-spec="free-sample">
             <div>
               <div class="tpl-visual">
                 <img src="free_sample.jpg" alt="Free 2-Slide Sample template cover" />
@@ -834,12 +1116,15 @@
             </div>
             <div class="tpl-foot">
               <span class="tpl-status mono">PUBLISHED</span>
-              <a class="tpl-link" href="https://pearllee1.gumroad.com/l/swfvok" data-ko="열어 보기" data-en="Open">Open</a>
+              <span class="tpl-foot-links">
+                <button class="tpl-link tpl-spec-btn" type="button" aria-haspopup="dialog" data-ko="상세 보기" data-en="Specs">Specs</button>
+                <a class="tpl-link" href="https://pearllee1.gumroad.com/l/swfvok" data-ko="열어 보기" data-en="Open">Open</a>
+              </span>
             </div>
           </article>
 
           <!-- Core Skill 6 -->
-          <article class="tpl-card" data-cat="portfolio">
+          <article class="tpl-card" data-cat="portfolio" data-spec="core-6">
             <div>
               <div class="tpl-visual">
                 <img src="core_skill_modern.jpg" alt="Core Skill Portfolio 6 slides — KO and EN" />
@@ -862,13 +1147,16 @@
               </div>
               <div class="tpl-foot">
                 <span class="tpl-status mono">PUBLISHED</span>
-                <a class="tpl-link" href="https://pearllee1.gumroad.com/l/klmrrz" data-ko="열어 보기" data-en="Open">Open</a>
+                <span class="tpl-foot-links">
+                  <button class="tpl-link tpl-spec-btn" type="button" aria-haspopup="dialog" data-ko="상세 보기" data-en="Specs">Specs</button>
+                  <a class="tpl-link" href="https://pearllee1.gumroad.com/l/klmrrz" data-ko="열어 보기" data-en="Open">Open</a>
+                </span>
               </div>
             </div>
           </article>
 
           <!-- Junior Olive 12 -->
-          <article class="tpl-card" data-cat="portfolio">
+          <article class="tpl-card" data-cat="portfolio" data-spec="olive-12">
             <div>
               <div class="tpl-visual">
                 <img src="olive12.jpg" alt="Junior Arch Olive 12 slides template cover" />
@@ -884,12 +1172,15 @@
             </div>
             <div class="tpl-foot">
               <span class="tpl-status mono">PUBLISHED</span>
-              <a class="tpl-link" href="https://pearllee1.gumroad.com/l/mgwtto" data-ko="열어 보기" data-en="Open">Open</a>
+              <span class="tpl-foot-links">
+                <button class="tpl-link tpl-spec-btn" type="button" aria-haspopup="dialog" data-ko="상세 보기" data-en="Specs">Specs</button>
+                <a class="tpl-link" href="https://pearllee1.gumroad.com/l/mgwtto" data-ko="열어 보기" data-en="Open">Open</a>
+              </span>
             </div>
           </article>
 
           <!-- Spatial 20 -->
-          <article class="tpl-card" data-cat="portfolio">
+          <article class="tpl-card" data-cat="portfolio" data-spec="spatial-20">
             <div>
               <div class="tpl-visual">
                 <img src="spatial20.jpg" alt="Spatial Architecture 20 slides template cover" />
@@ -905,12 +1196,15 @@
             </div>
             <div class="tpl-foot">
               <span class="tpl-status mono">PUBLISHED</span>
-              <a class="tpl-link" href="https://pearllee1.gumroad.com/l/xsbxso" data-ko="열어 보기" data-en="Open">Open</a>
+              <span class="tpl-foot-links">
+                <button class="tpl-link tpl-spec-btn" type="button" aria-haspopup="dialog" data-ko="상세 보기" data-en="Specs">Specs</button>
+                <a class="tpl-link" href="https://pearllee1.gumroad.com/l/xsbxso" data-ko="열어 보기" data-en="Open">Open</a>
+              </span>
             </div>
           </article>
 
           <!-- Pitch Deck 15 -->
-          <article class="tpl-card" data-cat="pitch">
+          <article class="tpl-card" data-cat="pitch" data-spec="pitch-15">
             <div>
               <div class="tpl-visual">
                 <img src="pitchdeck.jpg" alt="Editorial Pitch Deck 15 slides" />
@@ -926,12 +1220,15 @@
             </div>
             <div class="tpl-foot">
               <span class="tpl-status mono">PUBLISHED</span>
-              <a class="tpl-link" href="https://pearllee1.gumroad.com/l/wvrkkv" data-ko="열어 보기" data-en="Open">Open</a>
+              <span class="tpl-foot-links">
+                <button class="tpl-link tpl-spec-btn" type="button" aria-haspopup="dialog" data-ko="상세 보기" data-en="Specs">Specs</button>
+                <a class="tpl-link" href="https://pearllee1.gumroad.com/l/wvrkkv" data-ko="열어 보기" data-en="Open">Open</a>
+              </span>
             </div>
           </article>
 
           <!-- Kmong B2B 30 -->
-          <article class="tpl-card" data-cat="pitch">
+          <article class="tpl-card" data-cat="pitch" data-spec="b2b-30">
             <div>
               <div class="tpl-visual">
                 <img src="b2b30.jpg" alt="B2B Proposal Master 30 slides template cover" />
@@ -947,12 +1244,15 @@
             </div>
             <div class="tpl-foot">
               <span class="tpl-status mono">COMING SOON</span>
-              <a class="tpl-link" href="mailto:l.pearllee22@gmail.com?subject=%5BPlain%20Grid%20Studio%5D%20B2B%20%EC%A0%9C%EC%95%88%EC%84%9C%2030%EC%9E%A5%20%EC%B6%9C%EC%8B%9C%20%EB%AC%B8%EC%9D%98" data-ko="출시 문의" data-en="Ask about release">Ask about release</a>
+              <span class="tpl-foot-links">
+                <button class="tpl-link tpl-spec-btn" type="button" aria-haspopup="dialog" data-ko="상세 보기" data-en="Specs">Specs</button>
+                <a class="tpl-link" href="mailto:l.pearllee22@gmail.com?subject=%5BPlain%20Grid%20Studio%5D%20B2B%20%EC%A0%9C%EC%95%88%EC%84%9C%2030%EC%9E%A5%20%EC%B6%9C%EC%8B%9C%20%EB%AC%B8%EC%9D%98" data-ko="출시 문의" data-en="Ask about release">Ask about release</a>
+              </span>
             </div>
           </article>
 
           <!-- Interior FF&E Moodboard Deck -->
-          <article class="tpl-card" data-cat="portfolio">
+          <article class="tpl-card" data-cat="portfolio" data-spec="ffe-12">
             <div>
               <div class="tpl-visual">
                 <img src="ffe_moodboard.jpg" alt="Interior FF&E Moodboard Deck 12 slides template cover" />
@@ -968,12 +1268,15 @@
             </div>
             <div class="tpl-foot">
               <span class="tpl-status mono">COMING SOON</span>
-              <a class="tpl-link" href="mailto:l.pearllee22@gmail.com?subject=%5BPlain%20Grid%20Studio%5D%20Interior%20FF%26E%20Moodboard%20Deck%20%EC%B6%9C%EC%8B%9C%20%EB%AC%B8%EC%9D%98" data-ko="출시 문의" data-en="Ask about release">Ask about release</a>
+              <span class="tpl-foot-links">
+                <button class="tpl-link tpl-spec-btn" type="button" aria-haspopup="dialog" data-ko="상세 보기" data-en="Specs">Specs</button>
+                <a class="tpl-link" href="mailto:l.pearllee22@gmail.com?subject=%5BPlain%20Grid%20Studio%5D%20Interior%20FF%26E%20Moodboard%20Deck%20%EC%B6%9C%EC%8B%9C%20%EB%AC%B8%EC%9D%98" data-ko="출시 문의" data-en="Ask about release">Ask about release</a>
+              </span>
             </div>
           </article>
 
           <!-- BIM & Revit Practice Deck -->
-          <article class="tpl-card" data-cat="portfolio">
+          <article class="tpl-card" data-cat="portfolio" data-spec="bim-16">
             <div>
               <div class="tpl-visual">
                 <img src="bim_revit_deck.jpg" alt="BIM &amp; Revit Practice Deck 16 slides template cover" />
@@ -989,58 +1292,197 @@
             </div>
             <div class="tpl-foot">
               <span class="tpl-status mono">COMING SOON</span>
-              <a class="tpl-link" href="mailto:l.pearllee22@gmail.com?subject=%5BPlain%20Grid%20Studio%5D%20BIM%20%26%20Revit%20Practice%20Deck%20%EC%B6%9C%EC%8B%9C%20%EB%AC%B8%EC%9D%98" data-ko="출시 문의" data-en="Ask about release">Ask about release</a>
+              <span class="tpl-foot-links">
+                <button class="tpl-link tpl-spec-btn" type="button" aria-haspopup="dialog" data-ko="상세 보기" data-en="Specs">Specs</button>
+                <a class="tpl-link" href="mailto:l.pearllee22@gmail.com?subject=%5BPlain%20Grid%20Studio%5D%20BIM%20%26%20Revit%20Practice%20Deck%20%EC%B6%9C%EC%8B%9C%20%EB%AC%B8%EC%9D%98" data-ko="출시 문의" data-en="Ask about release">Ask about release</a>
+              </span>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 03 Public Notes -->
-    <section class="section" id="notes">
+    <!-- 03 Methodology -->
+    <section class="section" id="methodology">
       <div class="wrap">
         <div class="section-head">
-          <span class="index-label mono">03 / PUBLIC NOTES</span>
-          <h2 class="section-title serif-ko" data-ko="완성담 대신, 정리하며 배운 짧은 기록." data-en="Short notes on what I learned while tidying up — not success stories.">Short notes on what I learned while tidying up — not success stories.</h2>
-          <p class="section-desc" data-ko="거창한 전문가 흉내 대신 실제로 부딪히고 다듬은 과정을 3줄씩 남겨 두는 공간이에요." data-en="A place for three-line notes on what I actually ran into and refined, instead of posing as an expert.">A place for three-line notes on what I actually ran into and refined, instead of posing as an expert.</p>
+          <span class="index-label mono">03 / METHODOLOGY</span>
+          <h2 class="section-title serif-ko" data-ko="템플릿을 만들 때 지키는 세 가지 기준." data-en="Three rules every template is built on.">Three rules every template is built on.</h2>
+          <p class="section-desc" data-ko="보기 좋은 예시보다 먼저 생각하는 건, 남의 프로젝트에 안전하게 옮겨 붙일 수 있는 구조입니다." data-en="Before a pretty example, I think about a structure you can safely move into your own project.">Before a pretty example, I think about a structure you can safely move into your own project.</p>
         </div>
 
-        <div class="notes-list">
-          <div class="note-row open">
-            <button class="note-btn" type="button" aria-expanded="true">
-              <span class="note-date mono">2026.12</span>
-              <span class="note-title" data-ko="장식을 덜어낼수록 실무자의 판단이 먼저 보인다" data-en="Strip away decoration, and the practitioner's judgment shows first.">Strip away decoration, and the practitioner's judgment shows first.</span>
-              <span class="note-plus" aria-hidden="true">+</span>
-            </button>
-            <div class="note-panel" data-ko="포트폴리오나 제안서가 막힐 때는 색을 더할 때가 아니라 그리드를 4칸에서 2칸으로 줄일 때가 많더라고요. 말하고 싶은 핵심 숫자 1개, 도면 1장, 결론 1줄만 남겨도 읽는 사람의 속도가 달라졌어요." data-en="When a portfolio or proposal stalls, the answer is often not more color but fewer columns — four down to two. Leave only one key number, one drawing, and one concluding line, and the reader's pace changes.">When a portfolio or proposal stalls, the answer is often not more color but fewer columns — four down to two. Leave only one key number, one drawing, and one concluding line, and the reader's pace changes.</div>
+        <div class="meth-grid">
+          <div class="meth-item">
+            <h3 class="meth-title"><span class="meth-num mono">01 ·</span> NDA-Safe Structure</h3>
+            <p class="meth-body" data-ko="사진 0장·실명 0건·빈 프레임 기본 구조로 기밀 프로젝트도 안전하게 교체." data-en="Zero photos, zero real names, and blank frames by default — confidential projects swap in safely.">Zero photos, zero real names, and blank frames by default — confidential projects swap in safely.</p>
           </div>
-
-          <div class="note-row">
-            <button class="note-btn" type="button" aria-expanded="false">
-              <span class="note-date mono">2026.12</span>
-              <span class="note-title" data-ko="InDesign 없이 PPTX로 끝내는 이유" data-en="Why I finish in PPTX, no InDesign">Why I finish in PPTX, no InDesign</span>
-              <span class="note-plus" aria-hidden="true">+</span>
-            </button>
-            <div class="note-panel" data-ko="결국 클라이언트도, 팀원도 마지막엔 PowerPoint를 열어요. 직접 수정하고 바로 공유할 수 있는 마스터 구조를 만드는 게 가장 실용적이었습니다." data-en="In the end, clients and teammates both open PowerPoint. Building a master structure they can edit and share directly has been the most practical route.">In the end, clients and teammates both open PowerPoint. Building a master structure they can edit and share directly has been the most practical route.</div>
+          <div class="meth-item">
+            <h3 class="meth-title"><span class="meth-num mono">02 ·</span> Native Office Objects</h3>
+            <p class="meth-body" data-ko="가짜 캡처 그림 대신 PowerPoint·Google Slides 기본 표·차트·텍스트 개체로 직접 수정." data-en="Instead of fake screenshot images, edit native PowerPoint and Google Slides tables, charts, and text objects directly.">Instead of fake screenshot images, edit native PowerPoint and Google Slides tables, charts, and text objects directly.</p>
           </div>
-
-          <div class="note-row">
-            <button class="note-btn" type="button" aria-expanded="false">
-              <span class="note-date mono">2026.12</span>
-              <span class="note-title" data-ko="다음 챕터를 준비하며 기록하는 작은 실험들" data-en="Small experiments logged while preparing the next chapter">Small experiments logged while preparing the next chapter</span>
-              <span class="note-plus" aria-hidden="true">+</span>
-            </button>
-            <div class="note-panel" data-ko="아직 다 이루지 않은 이야기를 성공담으로 포장하지 않고, 지금 만들고 있는 템플릿·영문 포트폴리오·BIM 루틴 그대로를 정직하게 쌓아 가고 있습니다." data-en="Rather than dressing unfinished work as a success story, I am honestly stacking up what I am building right now — templates, an English portfolio, a BIM routine.">Rather than dressing unfinished work as a success story, I am honestly stacking up what I am building right now — templates, an English portfolio, a BIM routine.</div>
+          <div class="meth-item">
+            <h3 class="meth-title"><span class="meth-num mono">03 ·</span> Decision-First Grid</h3>
+            <p class="meth-body" data-ko="6장 서류용부터 30장 입찰용까지, 의사결정자가 1분 안에 읽는 순서로 압축." data-en="From a 6-slide application to a 30-slide bid, compressed into the order a decision-maker reads in one minute.">From a 6-slide application to a 30-slide bid, compressed into the order a decision-maker reads in one minute.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 04 Contact -->
-    <section class="section" id="contact" style="border-bottom: 0;">
+    <!-- 04 Public Notes -->
+    <section class="section" id="notes">
       <div class="wrap">
         <div class="section-head">
-          <span class="index-label mono">04 / CHANNELS &amp; CONTACT</span>
+          <span class="index-label mono">04 / PUBLIC NOTES</span>
+          <h2 class="section-title serif-ko" data-ko="완성담 대신, 정리하며 배운 짧은 기록." data-en="Short notes on what I learned while tidying up — not success stories.">Short notes on what I learned while tidying up — not success stories.</h2>
+          <p class="section-desc" data-ko="거창한 전문가 흉내 대신 실제로 부딪히고 다듬은 과정을 짧게 남겨 둔 공개 노트입니다. 태그로 골라 보고, 행을 누르면 기록이 펼쳐져요." data-en="Short open notes on what I actually ran into and refined, instead of posing as an expert. Filter by tag, then tap a row to open the full record.">Short open notes on what I actually ran into and refined, instead of posing as an expert. Filter by tag, then tap a row to open the full record.</p>
+        </div>
+
+        <div class="notes-filter" role="group" aria-label="Filter notes by tag" data-ko-aria="노트 태그 필터" data-en-aria="Filter notes by tag">
+          <button class="note-chip active" type="button" data-nfilter="all" aria-pressed="true" data-ko="전체 (8)" data-en="ALL (8)">ALL (8)</button>
+          <button class="note-chip" type="button" data-nfilter="portfolio" aria-pressed="false" data-ko="포트폴리오 (2)" data-en="PORTFOLIO (2)">PORTFOLIO (2)</button>
+          <button class="note-chip" type="button" data-nfilter="deck" aria-pressed="false" data-ko="덱 (2)" data-en="DECK (2)">DECK (2)</button>
+          <button class="note-chip" type="button" data-nfilter="bim" aria-pressed="false" data-ko="BIM (2)" data-en="BIM (2)">BIM (2)</button>
+          <button class="note-chip" type="button" data-nfilter="process" aria-pressed="false" data-ko="과정 (2)" data-en="PROCESS (2)">PROCESS (2)</button>
+        </div>
+
+        <div class="notes-list">
+          <div class="note-row" data-ntag="process">
+            <button class="note-btn" type="button" aria-expanded="false">
+              <span class="note-head mono">
+                <span class="note-date">2026.12.27</span>
+                <span class="note-no">N° 001</span>
+                <span class="note-tag" data-ko="과정" data-en="PROCESS">PROCESS</span>
+              </span>
+              <span class="note-title" data-ko="장식을 덜어낼수록 실무자의 판단이 먼저 보인다" data-en="Strip away decoration, and the practitioner's judgment shows first.">Strip away decoration, and the practitioner's judgment shows first.</span>
+              <span class="note-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="note-panel">
+              <div class="note-panel-inner">
+                <p class="note-text" data-ko="포트폴리오나 제안서가 막힐 때는 색을 더할 때가 아니라 그리드를 4칸에서 2칸으로 줄일 때가 많아요. 말하고 싶은 핵심 숫자 1개, 도면 1장, 결론 1줄만 남겨도 읽는 사람의 속도가 달라집니다. 한 장에 모든 걸 담으려는 슬라이드를 열 때마다 이걸 다시 배워요. 편집은 거의 언제나 덜어내는 일이었습니다." data-en="When a portfolio or proposal stalls, the answer is often not more color but fewer columns — four down to two. Leave only one key number, one drawing, and one concluding line, and the reader's pace changes. I keep relearning this every time I open a slide that tries to say everything at once. The edit is almost always a deletion.">When a portfolio or proposal stalls, the answer is often not more color but fewer columns — four down to two. Leave only one key number, one drawing, and one concluding line, and the reader's pace changes. I keep relearning this every time I open a slide that tries to say everything at once. The edit is almost always a deletion.</p>
+              </div>
+            </div>
+          </div>
+          <div class="note-row" data-ntag="deck">
+            <button class="note-btn" type="button" aria-expanded="false">
+              <span class="note-head mono">
+                <span class="note-date">2026.12.28</span>
+                <span class="note-no">N° 002</span>
+                <span class="note-tag" data-ko="덱" data-en="DECK">DECK</span>
+              </span>
+              <span class="note-title" data-ko="InDesign 없이 PPTX로 끝내는 이유" data-en="Why I finish in PPTX, no InDesign">Why I finish in PPTX, no InDesign</span>
+              <span class="note-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="note-panel">
+              <div class="note-panel-inner">
+                <p class="note-text" data-ko="결국 클라이언트도, 팀원도 마지막엔 PowerPoint를 열어요. 직접 수정하고 바로 공유할 수 있는 마스터 구조를 만드는 게 가장 실용적이었습니다. 그래서 이 덱들은 그림으로 굳힌 캡처 대신, 클릭해서 고칠 수 있는 텍스트 상자와 도형으로 만들었어요. 템플릿은 받는 사람이 나 없이도 고칠 수 있을 때만 쓸모가 있다고 생각합니다." data-en="In the end, clients and teammates both open PowerPoint. Building a master structure they can edit and share directly has been the most practical route. That is why these decks are built from text boxes and shapes you can click and fix, instead of flattened screenshots. A template is only useful if the person who receives it can change it without me.">In the end, clients and teammates both open PowerPoint. Building a master structure they can edit and share directly has been the most practical route. That is why these decks are built from text boxes and shapes you can click and fix, instead of flattened screenshots. A template is only useful if the person who receives it can change it without me.</p>
+              </div>
+            </div>
+          </div>
+          <div class="note-row" data-ntag="portfolio">
+            <button class="note-btn" type="button" aria-expanded="false">
+              <span class="note-head mono">
+                <span class="note-date">2026.12.29</span>
+                <span class="note-no">N° 003</span>
+                <span class="note-tag" data-ko="포트폴리오" data-en="PORTFOLIO">PORTFOLIO</span>
+              </span>
+              <span class="note-title" data-ko="영문 포트폴리오는 직역을 멈추자 짧아졌다" data-en="The English portfolio got shorter when I stopped translating word for word">The English portfolio got shorter when I stopped translating word for word</span>
+              <span class="note-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="note-panel">
+              <div class="note-panel-inner">
+                <p class="note-text" data-ko="첫 영문 포트폴리오는 국문본을 문장 하나하나 직역한 초안이었는데, 읽어 보면 보고서 같았어요. 채용 담당자가 훑는 것만 남기려니 — 역할, 범위, 도구, 결과 — 번역보다 덜어내는 데 시간이 더 걸렸습니다. 도움이 된 건 문단 대신 도면 밑에 한 줄 캡션처럼 쓰는 방식이었어요. 짧은 캡션이 오히려 더 솔직하게 읽혔습니다." data-en="The first English draft was a sentence-by-sentence translation of my Korean portfolio, and it read like a report. Cutting it to what a hiring manager skims — role, scope, tool, result — took longer than translating. What finally helped was writing each line as a caption under a drawing, not as a paragraph. Short captions were easier to read honestly.">The first English draft was a sentence-by-sentence translation of my Korean portfolio, and it read like a report. Cutting it to what a hiring manager skims — role, scope, tool, result — took longer than translating. What finally helped was writing each line as a caption under a drawing, not as a paragraph. Short captions were easier to read honestly.</p>
+              </div>
+            </div>
+          </div>
+          <div class="note-row" data-ntag="bim">
+            <button class="note-btn" type="button" aria-expanded="false">
+              <span class="note-head mono">
+                <span class="note-date">2026.12.30</span>
+                <span class="note-no">N° 004</span>
+                <span class="note-tag" data-ko="BIM" data-en="BIM">BIM</span>
+              </span>
+              <span class="note-title" data-ko="포인트 클라우드가 Revit에 들어오면 가장 먼저 보는 것" data-en="What I check first when a point cloud lands in Revit">What I check first when a point cloud lands in Revit</span>
+              <span class="note-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="note-panel">
+              <div class="note-panel-inner">
+                <p class="note-text" data-ko="벽을 하나 놓기 전에 먼저 스캔 스테이션끼리 겹치는 구간을 보고, 레벨을 기준으로 단면을 한 장 잘라 봅니다. 평면에서는 완벽해 보여도 입면에서는 눈에 띄게 어긋날 수 있어요. 스캔이 옛 도면과 다르면 그건 보통 as-built 차이라 표시해 두는 게 맞고, 모델을 도면에 억지로 맞추지 않습니다." data-en="Before placing a single wall, I check the overlap between scan stations and cut one section against the levels. A cloud can look perfect in plan and sit noticeably off in elevation. And when the scan disagrees with an old drawing, that is usually an as-built difference to flag — not something to quietly bend the model to match.">Before placing a single wall, I check the overlap between scan stations and cut one section against the levels. A cloud can look perfect in plan and sit noticeably off in elevation. And when the scan disagrees with an old drawing, that is usually an as-built difference to flag — not something to quietly bend the model to match.</p>
+              </div>
+            </div>
+          </div>
+          <div class="note-row" data-ntag="bim">
+            <button class="note-btn" type="button" aria-expanded="false">
+              <span class="note-head mono">
+                <span class="note-date">2026.12.31</span>
+                <span class="note-no">N° 005</span>
+                <span class="note-tag" data-ko="BIM" data-en="BIM">BIM</span>
+              </span>
+              <span class="note-title" data-ko="간섭 목록은 짧아질 때 실제로 고쳐진다" data-en="A clash list gets fixed when it gets shorter">A clash list gets fixed when it gets shorter</span>
+              <span class="note-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="note-panel">
+              <div class="note-panel-inner">
+                <p class="note-text" data-ko="수백 건짜리 간섭 리포트는 대개 스크롤만 되고 끝나요. 실제로 처리되던 리포트들의 공통점은 — 공종별이 아니라 구역별로 묶고, 중복 간섭은 한 건으로 합치고, 모든 줄에 담당자와 마감일을 적고, 심각한 항목만 첫 장에 올리는 것이었습니다. 리포트를 보낸 뒤 재검토를 돌리는 일도 목록만큼 중요했어요." data-en="A clash report with hundreds of items mostly gets scrolled past. The reports that actually got acted on had a few things in common: grouped by zone instead of discipline, duplicates merged into one issue, an owner and a date on every line, and only the top items by severity on the first page. After the report goes out, the re-run matters as much as the list itself.">A clash report with hundreds of items mostly gets scrolled past. The reports that actually got acted on had a few things in common: grouped by zone instead of discipline, duplicates merged into one issue, an owner and a date on every line, and only the top items by severity on the first page. After the report goes out, the re-run matters as much as the list itself.</p>
+              </div>
+            </div>
+          </div>
+          <div class="note-row" data-ntag="deck">
+            <button class="note-btn" type="button" aria-expanded="false">
+              <span class="note-head mono">
+                <span class="note-date">2027.01.01</span>
+                <span class="note-no">N° 006</span>
+                <span class="note-tag" data-ko="덱" data-en="DECK">DECK</span>
+              </span>
+              <span class="note-title" data-ko="정부지원사업 피치덱은 심사표의 네 질문 순서를 따른다" data-en="The grant pitch deck follows the four questions the panel scores">The grant pitch deck follows the four questions the panel scores</span>
+              <span class="note-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="note-panel">
+              <div class="note-panel-inner">
+                <p class="note-text" data-ko="정부지원사업 심사는 네 가지를 봅니다 — 문제(Problem), 해결(Solution), 확장성(Scalability), 팀(Team). 그래서 15장 피치덱도 그 순서 그대로 구획을 나눴어요. 더 예쁜 이야기로 만들려고 순서를 바꿔 봤을 때는 오히려 심사표를 따라 읽기가 어려워졌습니다. 점수가 매겨지는 문서에서는 순서가 곧 이야기예요." data-en="A government grant review scores four things: problem, solution, scalability and team. So the 15-slide deck takes that same order and gives each part its own divider. When I tried to rearrange it into a prettier story, it actually got harder to read against the scoring sheet. In a scored document, the order is the story.">A government grant review scores four things: problem, solution, scalability and team. So the 15-slide deck takes that same order and gives each part its own divider. When I tried to rearrange it into a prettier story, it actually got harder to read against the scoring sheet. In a scored document, the order is the story.</p>
+              </div>
+            </div>
+          </div>
+          <div class="note-row" data-ntag="process">
+            <button class="note-btn" type="button" aria-expanded="false">
+              <span class="note-head mono">
+                <span class="note-date">2027.01.02</span>
+                <span class="note-no">N° 007</span>
+                <span class="note-tag" data-ko="과정" data-en="PROCESS">PROCESS</span>
+              </span>
+              <span class="note-title" data-ko="빈칸을 먼저 만들고, 예시는 나중에" data-en="Blank frames first, examples later">Blank frames first, examples later</span>
+              <span class="note-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="note-panel">
+              <div class="note-panel-inner">
+                <p class="note-text" data-ko="이 템플릿들은 사진 0장, 실명 0건으로 나갑니다. 템플릿의 첫 버전은 남이 끝낸 프로젝트가 아니라, 내 숫자와 도면이 어디에 들어갈지를 보여 줘야 한다고 생각해요. 예시가 너무 일찍 완성돼 있으면 아무도 그걸 덮어쓰길 망설입니다 — 저도요. 그래서 안내는 프레임 안 [대괄호] 문구로만 남겨 두고, 프레임은 비워 둡니다." data-en="Every template here ships with zero photos and zero real names. The first version of a deck should show you where your own numbers and drawings go, not somebody else's finished project. If an example is polished too early, people hesitate to overwrite it — including me. So the guidance lives in a bracketed prompt inside the frame, and the frame stays empty.">Every template here ships with zero photos and zero real names. The first version of a deck should show you where your own numbers and drawings go, not somebody else's finished project. If an example is polished too early, people hesitate to overwrite it — including me. So the guidance lives in a bracketed prompt inside the frame, and the frame stays empty.</p>
+              </div>
+            </div>
+          </div>
+          <div class="note-row" data-ntag="portfolio">
+            <button class="note-btn" type="button" aria-expanded="false">
+              <span class="note-head mono">
+                <span class="note-date">2027.01.02</span>
+                <span class="note-no">N° 008</span>
+                <span class="note-tag" data-ko="포트폴리오" data-en="PORTFOLIO">PORTFOLIO</span>
+              </span>
+              <span class="note-title" data-ko="무료 샘플이 굳이 2장인 이유" data-en="Why the free sample is only two slides">Why the free sample is only two slides</span>
+              <span class="note-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="note-panel">
+              <div class="note-panel-inner">
+                <p class="note-text" data-ko="무료 샘플이 2장인 건 일부러예요. 프로필 벤토 그리드 한 장, 도면·단면 시트 한 장, 그리고 6가지 체크리스트. 2장이면 그리드와 여백을 느껴 보기에는 충분하고, 완성 포트폴리오로 쓰기에는 부족하거든요. 무료 파일이 유료 덱을 대신할 수 있으면 그건 샘플이 아니겠죠. 가장 흔쾌히 내어 줄 수 있는 부분만 담았어요." data-en="The free download is two slides on purpose: a profile bento grid and a plan/section sheet, plus a six-point checklist. Two slides are enough to feel the grid and spacing, and too few to pass as a finished portfolio. If the free file could replace the paid deck, it would not be a sample. So it holds only the part I am most willing to give away.">The free download is two slides on purpose: a profile bento grid and a plan/section sheet, plus a six-point checklist. Two slides are enough to feel the grid and spacing, and too few to pass as a finished portfolio. If the free file could replace the paid deck, it would not be a sample. So it holds only the part I am most willing to give away.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Contact -->
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="index-label mono">05 / CHANNELS &amp; CONTACT</span>
           <h2 class="section-title serif-ko" data-ko="가볍게 들르실 수 있는 곳들." data-en="Places you are welcome to drop by.">Places you are welcome to drop by.</h2>
         </div>
 
@@ -1101,12 +1543,89 @@
         </div>
       </div>
     </section>
+
+    <!-- 06 Changelog -->
+    <section class="section" id="log" style="border-bottom: 0;">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="index-label mono">06 / CHANGELOG</span>
+          <h2 class="section-title serif-ko" data-ko="아카이브 로그." data-en="Archive log.">Archive log.</h2>
+          <p class="section-desc" data-ko="이 페이지에 실제로 있었던 변경만 날짜와 버전으로 남깁니다." data-en="Only the changes that actually happened on this page, kept by date and version.">Only the changes that actually happened on this page, kept by date and version.</p>
+        </div>
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th scope="col" class="mono" data-ko="날짜 · 버전" data-en="Date · Version">Date · Version</th>
+              <th scope="col" class="mono" data-ko="변경 내용" data-en="Change">Change</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="log-ver mono">2027.01.02 · v5.0</td>
+              <td class="log-note" data-ko="템플릿 상세 스펙 모달, 설계 기준(Methodology) 3칸, 태그 필터·펼침 공개 노트, 아카이브 로그(Changelog) 추가." data-en="Added Template Spec Modal, Methodology 3-pillars, filterable Public Notes &amp; Changelog.">Added Template Spec Modal, Methodology 3-pillars, filterable Public Notes &amp; Changelog.</td>
+            </tr>
+            <tr>
+              <td class="log-ver mono">2027.01.02 · v4.2</td>
+              <td class="log-note" data-ko="BIM &amp; Revit 실무 덱 표지(16장)와 ₩59,000 스펙 업데이트, Pinterest 채널 링크 추가." data-en="Updated BIM &amp; Revit Practice Deck cover (16-Slide) &amp; KRW 59,000 spec; added Pinterest channel link.">Updated BIM &amp; Revit Practice Deck cover (16-Slide) &amp; KRW 59,000 spec; added Pinterest channel link.</td>
+            </tr>
+            <tr>
+              <td class="log-ver mono">2026.12.31 · v4.0</td>
+              <td class="log-note" data-ko="EN 기본 표시와 KO | EN 토글, IBM Plex Sans KR 타이포그래피 추가." data-en="Added EN-default with KO | EN toggle &amp; IBM Plex Sans KR typography.">Added EN-default with KO | EN toggle &amp; IBM Plex Sans KR typography.</td>
+            </tr>
+            <tr>
+              <td class="log-ver mono">2026.12.27 · v1.0</td>
+              <td class="log-note" data-ko="Plain Grid Studio 모노크롬 아카이브 공개." data-en="Launched Plain Grid Studio monochrome archive.">Launched Plain Grid Studio monochrome archive.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <footer class="wrap mono">
     <span>© 2027 PLAIN GRID STUDIO · SEOHYEON (CLAIRE) LEE</span>
     <span>INDEPENDENT STUDIO &amp; ARCHIVE</span>
   </footer>
+
+  <!-- v5: Template Spec Modal -->
+  <div class="spec-backdrop" id="specModal" hidden>
+    <div class="spec-dialog" role="dialog" aria-modal="true" aria-labelledby="specTitle" tabindex="-1">
+      <div class="spec-bar">
+        <span class="spec-bar-label mono" id="specNo">TEMPLATE SPEC</span>
+        <button type="button" class="spec-close" id="specClose" aria-label="Close" data-ko-aria="닫기" data-en-aria="Close">×</button>
+      </div>
+      <div class="spec-body">
+        <div class="spec-head">
+          <div>
+            <h3 class="spec-title" id="specTitle"></h3>
+            <div class="spec-meta mono" id="specMeta"></div>
+          </div>
+          <div class="spec-price mono" id="specPrice"></div>
+        </div>
+        <div class="spec-status-row">
+          <span class="tpl-status mono" id="specStatus">PUBLISHED</span>
+        </div>
+        <dl class="spec-facts" id="specFacts"></dl>
+        <div class="spec-fit">
+          <div class="spec-fit-col">
+            <h4 class="spec-h mono" data-ko="맞는 경우" data-en="Best for">Best for</h4>
+            <ul id="specBest"></ul>
+          </div>
+          <div class="spec-fit-col">
+            <h4 class="spec-h mono" data-ko="맞지 않는 경우" data-en="Not a fit">Not a fit</h4>
+            <ul id="specNotFit"></ul>
+          </div>
+        </div>
+        <div class="spec-actions">
+          <a class="btn btn-primary" id="specFree" href="https://pearllee1.gumroad.com/l/swfvok" target="_blank" rel="noopener" data-ko="무료 2장 샘플 ($0+) ↗" data-en="Free 2-Slide Sample ($0+) ↗">Free 2-Slide Sample ($0+) ↗</a>
+          <a class="btn btn-ghost" id="specLive" href="#" target="_blank" rel="noopener" hidden></a>
+          <a class="btn btn-ghost" id="specAlt" href="#" target="_blank" rel="noopener" hidden></a>
+          <a class="btn btn-ghost" id="specAsk" href="#" hidden></a>
+        </div>
+        <p class="spec-foot-note mono" data-ko="수치는 실제 PPTX 파일 실측값입니다. 사진·실명·고객 데이터는 담겨 있지 않아요." data-en="Figures are measured from the actual PPTX file. No photos, names, or client data are included.">Figures are measured from the actual PPTX file. No photos, names, or client data are included.</p>
+      </div>
+    </div>
+  </div>
 
   <script>
     // Template category filter
@@ -1214,6 +1733,348 @@
       toast.textContent = t.toast;
       toast.classList.add('show');
       window.location.href = `mailto:l.pearllee22@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    // ── v5: Template Spec Modal ───────────────────────────────
+    const SPEC_DATA = {
+      'free-sample': {
+        no: '01',
+        name: { en: 'Free 2-Slide Sample', ko: 'Free 2-Slide Sample' },
+        meta: { en: '2 SLIDES · PPTX · EN', ko: '2장 · PPTX · 영문판' },
+        price: '$0+',
+        status: 'PUBLISHED',
+        live: null, alt: null, ask: null,
+        facts: [
+          { k: { en: 'Slides', ko: '슬라이드' }, v: { en: '2 slides · 16:9', ko: '2장 · 16:9' } },
+          { k: { en: 'Objects', ko: '개체' }, v: { en: '121 shapes', ko: '도형 개체 121개' } },
+          { k: { en: 'Photos', ko: '사진' }, v: { en: '0 · blank frames', ko: '0장 · 빈 프레임' } },
+          { k: { en: 'Tables / Charts', ko: '표 / 차트' }, v: { en: 'None', ko: '없음' } },
+          { k: { en: 'Font', ko: '폰트' }, v: { en: 'Liberation Sans', ko: 'Liberation Sans' } },
+          { k: { en: 'In the pack', ko: '구성' }, v: { en: '2-slide PPTX + 2-page quick-start guide & 6-point checklist PDF', ko: '2장 PPTX + 2쪽 퀵스타트 가이드·6가지 체크리스트 PDF' } }
+        ],
+        best: [
+          { en: 'A first look before buying — two real slides (a profile bento grid and a plan/section sheet) to feel the master grid and spacing.', ko: '본격 구매 전에 실제 슬라이드 2장(프로필 벤토 그리드, 도면·단면 시트)으로 마스터 그리드와 여백을 확인하고 싶을 때.' },
+          { en: 'A quick check of how blank, bracketed frames read before your own content goes in.', ko: '내용을 넣기 전, 빈 [대괄호] 프레임이 어떻게 읽히는지 먼저 보고 싶을 때.' }
+        ],
+        notfit: [
+          { en: 'You need a finished portfolio layout — this is a 2-slide starter, not a full deck.', ko: '완성된 포트폴리오 레이아웃이 필요할 때 — 전체 덱이 아닌 2장 맛보기예요.' },
+          { en: 'You expect sample copy or photos inside; every frame is blank.', ko: '예시 문구나 사진이 들어 있을 거라 기대할 때 — 모든 프레임이 비어 있어요.' }
+        ]
+      },
+      'core-6': {
+        no: '02',
+        name: { en: 'Core Skill Portfolio', ko: 'Core Skill Portfolio' },
+        meta: { en: '6 SLIDES · PPTX · KO / EN', ko: '6장 · PPTX · 국·영문' },
+        price: '$19 / ₩29,000',
+        status: 'PUBLISHED',
+        live: { url: 'https://pearllee1.gumroad.com/l/klmrrz', en: 'Gumroad · $19 ↗', ko: 'Gumroad · $19 ↗' },
+        alt: { url: 'https://kmong.com/gig/986736', en: 'Kmong · ₩29,000 ↗', ko: 'Kmong · ₩29,000 ↗' },
+        ask: null,
+        facts: [
+          { k: { en: 'Slides', ko: '슬라이드' }, v: { en: '6 slides · 16:9', ko: '6장 · 16:9' } },
+          { k: { en: 'Objects', ko: '개체' }, v: { en: '342 shapes (EN) · 344 (KO)', ko: '도형 개체 342개(EN) · 344개(KO)' } },
+          { k: { en: 'Photos', ko: '사진' }, v: { en: '0 · blank frames', ko: '0장 · 빈 프레임' } },
+          { k: { en: 'Tables / Charts', ko: '표 / 차트' }, v: { en: 'None', ko: '없음' } },
+          { k: { en: 'Speaker notes', ko: '발표자 노트' }, v: { en: 'None', ko: '없음' } },
+          { k: { en: 'Font', ko: '폰트' }, v: { en: 'Arial', ko: 'Arial' } },
+          { k: { en: 'Editions', ko: '에디션' }, v: { en: 'EN on Gumroad · KO/EN set on Kmong', ko: 'Gumroad 영문판 · 크몽 국·영문 세트' } }
+        ],
+        best: [
+          { en: 'You want to show one or two core strengths quickly — cover, capability summary, three project highlights, workflow and contact.', ko: '핵심 역량 한두 개를 빠르게 추려 보여 주고 싶을 때 — 표지, 역량 요약, 프로젝트 3개, 협업·연락처.' },
+          { en: 'A short application or introduction deck that has to stay compact.', ko: '짧게 끝내야 하는 지원·소개용 덱이 필요할 때.' }
+        ],
+        notfit: [
+          { en: 'You have three or four full case studies to lay out — a 12- or 20-slide deck fits better.', ko: '프로젝트 3~4건을 풀 케이스 스터디로 담아야 할 때 — 12장이나 20장 덱이 더 맞아요.' },
+          { en: 'You need native charts or data tables; this deck is text and layout only.', ko: '네이티브 차트나 데이터 표가 필요할 때 — 이 덱은 텍스트와 레이아웃 중심이에요.' }
+        ]
+      },
+      'olive-12': {
+        no: '03',
+        name: { en: 'Junior Arch · Olive 12', ko: 'Junior Arch · Olive 12' },
+        meta: { en: '12 SLIDES · PPTX · EN', ko: '12장 · PPTX · 영문판' },
+        price: '$24',
+        status: 'PUBLISHED',
+        live: { url: 'https://pearllee1.gumroad.com/l/mgwtto', en: 'Gumroad · $24 ↗', ko: 'Gumroad · $24 ↗' },
+        alt: null, ask: null,
+        facts: [
+          { k: { en: 'Slides', ko: '슬라이드' }, v: { en: '12 slides · 16:9', ko: '12장 · 16:9' } },
+          { k: { en: 'Objects', ko: '개체' }, v: { en: '637 shapes', ko: '도형 개체 637개' } },
+          { k: { en: 'Photos', ko: '사진' }, v: { en: '0 · blank frames', ko: '0장 · 빈 프레임' } },
+          { k: { en: 'Tables / Charts', ko: '표 / 차트' }, v: { en: 'None', ko: '없음' } },
+          { k: { en: 'Speaker notes', ko: '발표자 노트' }, v: { en: 'None', ko: '없음' } },
+          { k: { en: 'Fonts', ko: '폰트' }, v: { en: 'Liberation Sans + Liberation Serif', ko: 'Liberation Sans + Liberation Serif' } }
+        ],
+        best: [
+          { en: 'Junior architects, interior designers and spatial design graduates with two or three projects to show.', ko: '프로젝트 2~3건을 보여 주려는 신입·주니어 건축·인테리어·공간 디자이너.' },
+          { en: 'Anyone applying with PowerPoint or Google Slides who wants drawings and renders to stay the hero.', ko: 'PowerPoint나 Google Slides로 지원하면서 도면과 렌더링이 주인공이길 바랄 때.' }
+        ],
+        notfit: [
+          { en: 'Portfolios that need three or more full case studies — see the 20-slide deck.', ko: '풀 케이스 스터디 3건 이상이 필요할 때 — 20장 덱을 보세요.' },
+          { en: 'Animation-heavy decks, or anyone expecting finished photos or drawings inside.', ko: '애니메이션이 많은 덱, 또는 완성된 사진·도면이 들어 있을 거라 기대할 때.' }
+        ]
+      },
+      'spatial-20': {
+        no: '04',
+        name: { en: 'Spatial Architecture 20', ko: 'Spatial Architecture 20' },
+        meta: { en: '20 SLIDES · PPTX · EN', ko: '20장 · PPTX · 영문판' },
+        price: '$35',
+        status: 'PUBLISHED',
+        live: { url: 'https://pearllee1.gumroad.com/l/xsbxso', en: 'Gumroad · $35 ↗', ko: 'Gumroad · $35 ↗' },
+        alt: null, ask: null,
+        facts: [
+          { k: { en: 'Slides', ko: '슬라이드' }, v: { en: '20 slides · 16:9', ko: '20장 · 16:9' } },
+          { k: { en: 'Objects', ko: '개체' }, v: { en: '1,290 shapes', ko: '도형 개체 1,290개' } },
+          { k: { en: 'Charts', ko: '차트' }, v: { en: '1 native chart (linked Excel data)', ko: '네이티브 차트 1개(엑셀 데이터 연결)' } },
+          { k: { en: 'Tables', ko: '표' }, v: { en: 'None', ko: '없음' } },
+          { k: { en: 'Photos', ko: '사진' }, v: { en: '0 · blank frames', ko: '0장 · 빈 프레임' } },
+          { k: { en: 'Speaker notes', ko: '발표자 노트' }, v: { en: 'None', ko: '없음' } },
+          { k: { en: 'Font', ko: '폰트' }, v: { en: 'Liberation Sans', ko: 'Liberation Sans' } },
+          { k: { en: 'In the pack', ko: '구성' }, v: { en: '20-slide PPTX + preview PDF + quick-start README', ko: '20장 PPTX + 미리보기 PDF + 퀵스타트 README' } }
+        ],
+        best: [
+          { en: 'Spatial, architecture and interior designers who need room for three full case studies.', ko: '풀 케이스 스터디 3건을 담을 여유가 필요한 공간·건축·인테리어 디자이너.' },
+          { en: 'You want plans, zoning and materials pages plus a native chart you can edit with your own numbers.', ko: '도면·조닝·자재 페이지와 내 숫자로 고칠 수 있는 네이티브 차트를 20장 흐름 하나로 갖고 싶을 때.' }
+        ],
+        notfit: [
+          { en: 'You only need one or two quick strengths — the 6-slide deck is enough.', ko: '핵심 역량 한두 개만 빠르게 보여 주면 될 때 — 6장 덱으로 충분해요.' },
+          { en: 'You need speaker notes or native tables; this deck has neither.', ko: '발표자 노트나 네이티브 표가 필요할 때 — 이 덱에는 없어요.' }
+        ]
+      },
+      'pitch-15': {
+        no: '05',
+        name: { en: 'Editorial Pitch Deck 15', ko: 'Editorial Pitch Deck 15' },
+        meta: { en: '15 SLIDES · PPTX · EN', ko: '15장 · PPTX · 영문판' },
+        price: '$39',
+        status: 'PUBLISHED',
+        live: { url: 'https://pearllee1.gumroad.com/l/wvrkkv', en: 'Gumroad · $39 ↗', ko: 'Gumroad · $39 ↗' },
+        alt: null, ask: null,
+        facts: [
+          { k: { en: 'Slides', ko: '슬라이드' }, v: { en: '15 slides · 16:9', ko: '15장 · 16:9' } },
+          { k: { en: 'Objects', ko: '개체' }, v: { en: '1,152 shapes', ko: '도형 개체 1,152개' } },
+          { k: { en: 'Charts', ko: '차트' }, v: { en: '1 native chart (linked Excel data)', ko: '네이티브 차트 1개(엑셀 데이터 연결)' } },
+          { k: { en: 'Tables', ko: '표' }, v: { en: '0 native tables — built from editable shapes', ko: '네이티브 표 0개 — 편집 가능한 도형·글상자 조합' } },
+          { k: { en: 'Photos', ko: '사진' }, v: { en: '0 · blank frames', ko: '0장 · 빈 프레임' } },
+          { k: { en: 'Speaker notes', ko: '발표자 노트' }, v: { en: 'None', ko: '없음' } },
+          { k: { en: 'Font', ko: '폰트' }, v: { en: 'Arial', ko: 'Arial' } },
+          { k: { en: 'In the pack', ko: '구성' }, v: { en: '15-slide PPTX + preview PDF + 1-page Start Here guide', ko: '15장 PPTX + 미리보기 PDF + 1쪽 Start Here 가이드' } }
+        ],
+        best: [
+          { en: 'Early-stage founders, studios and B2B teams preparing an investor, accelerator, client or board presentation.', ko: '투자·액셀러레이터·고객·이사회 발표를 준비하는 초기 창업자, 스튜디오, B2B 팀.' },
+          { en: 'You want a quiet, editorial 15-slide order you can edit straight in PowerPoint, Keynote or Google Slides.', ko: '화려한 템플릿 대신 담백한 15장 순서를 PowerPoint·Keynote·Google Slides에서 바로 고치고 싶을 때.' }
+        ],
+        notfit: [
+          { en: 'You need heavy animation or motion graphics.', ko: '강한 애니메이션이나 모션 그래픽이 필요할 때.' },
+          { en: 'You expect finished market data, financial models or photos inside — this is a writing structure.', ko: '완성된 시장 데이터·재무 모델·사진이 들어 있을 거라 기대할 때 — 이 덱은 작성 구조예요.' }
+        ]
+      },
+      'b2b-30': {
+        no: '06',
+        name: { en: 'B2B Bid & Proposal Master 30', ko: 'B2B 수주·입찰 제안서 30' },
+        meta: { en: '30 SLIDES · PPTX · KO', ko: '30장 · PPTX · 국문' },
+        price: '₩79,000~',
+        status: 'COMING SOON',
+        live: null, alt: null,
+        ask: { url: 'mailto:l.pearllee22@gmail.com?subject=%5BPlain%20Grid%20Studio%5D%20B2B%20%EC%A0%9C%EC%95%88%EC%84%9C%2030%EC%9E%A5%20%EC%B6%9C%EC%8B%9C%20%EB%AC%B8%EC%9D%98', en: 'Ask about release ↗', ko: '출시 문의 ↗' },
+        facts: [
+          { k: { en: 'Slides', ko: '슬라이드' }, v: { en: '30 slides · 16:9 · 6 parts', ko: '30장 · 16:9 · 6부' } },
+          { k: { en: 'Objects', ko: '개체' }, v: { en: '2,869 shapes', ko: '도형 개체 2,869개' } },
+          { k: { en: 'Charts', ko: '차트' }, v: { en: '4 native charts (linked Excel data)', ko: '네이티브 차트 4개(엑셀 데이터 연결)' } },
+          { k: { en: 'Photos', ko: '사진' }, v: { en: '0 · blank frames', ko: '0장 · 빈 프레임' } },
+          { k: { en: 'Speaker notes', ko: '발표자 노트' }, v: { en: 'None', ko: '없음' } },
+          { k: { en: 'Font', ko: '폰트' }, v: { en: 'Noto Sans CJK KR', ko: 'Noto Sans CJK KR' } },
+          { k: { en: 'Language', ko: '언어' }, v: { en: 'Korean only (KO)', ko: '국문(KO)만' } },
+          { k: { en: 'In the pack', ko: '구성' }, v: { en: '30-slide PPTX + 30-page preview PDF + 1-page Start Here guide', ko: '30장 PPTX + 30쪽 미리보기 PDF + 1쪽 Start Here 가이드' } }
+        ],
+        best: [
+          { en: 'Korean B2B bid, tender and proposal teams that want a 30-slide structure in six parts.', ko: 'B2B 입찰·수주·사업 제안서를 6부 30장 구조로 정리하고 싶은 국내 팀.' },
+          { en: 'You want the order the brief is read in — scope, approach, capability, schedule, budget — with native charts.', ko: '발주처가 읽는 순서 — 과업 이해 → 접근 방법 → 수행 역량 → 일정·인력 → 예산·조건 — 를 네이티브 차트와 함께 담고 싶을 때.' }
+        ],
+        notfit: [
+          { en: 'You need an English edition — this deck is Korean only.', ko: '영문판이 필요할 때 — 이 덱은 국문(KO)만 있어요.' },
+          { en: 'You want flashy animation or heavy graphic effects.', ko: '화려한 애니메이션이나 과한 그래픽 효과를 원할 때.' }
+        ]
+      },
+      'ffe-12': {
+        no: '07',
+        name: { en: 'Interior FF&E · Moodboard Deck', ko: 'Interior FF&E · Moodboard Deck' },
+        meta: { en: '12 SLIDES · PPTX · EN / KO', ko: '12장 · PPTX · 영문·국문' },
+        price: '₩39,000 / $29',
+        status: 'COMING SOON',
+        live: null, alt: null,
+        ask: { url: 'mailto:l.pearllee22@gmail.com?subject=%5BPlain%20Grid%20Studio%5D%20Interior%20FF%26E%20Moodboard%20Deck%20%EC%B6%9C%EC%8B%9C%20%EB%AC%B8%EC%9D%98', en: 'Ask about release ↗', ko: '출시 문의 ↗' },
+        facts: [
+          { k: { en: 'Slides', ko: '슬라이드' }, v: { en: '12 slides · 16:9', ko: '12장 · 16:9' } },
+          { k: { en: 'Objects', ko: '개체' }, v: { en: '870 shapes', ko: '도형 개체 870개' } },
+          { k: { en: 'Tables', ko: '표' }, v: { en: '2 native tables (150 cells)', ko: '네이티브 표 2개(150칸)' } },
+          { k: { en: 'Charts', ko: '차트' }, v: { en: '1 native chart (linked Excel data)', ko: '네이티브 차트 1개(엑셀 데이터 연결)' } },
+          { k: { en: 'Speaker notes', ko: '발표자 노트' }, v: { en: 'All 12 slides', ko: '12장 전체' } },
+          { k: { en: 'Photos', ko: '사진' }, v: { en: '0 · blank frames', ko: '0장 · 빈 프레임' } },
+          { k: { en: 'Fonts', ko: '폰트' }, v: { en: 'Arial (EN) · Noto Sans CJK KR (KO)', ko: 'Arial (EN) · Noto Sans CJK KR (KO)' } },
+          { k: { en: 'Editions', ko: '에디션' }, v: { en: 'EN + KO', ko: '영문(EN) + 국문(KO)' } },
+          { k: { en: 'In the pack', ko: '구성' }, v: { en: 'PPTX + 2-page Quick Start Guide PDF + README', ko: 'PPTX + 2쪽 Quick Start 가이드 PDF + README' } }
+        ],
+        best: [
+          { en: 'Interior designers, spatial stylists and small studios presenting materials, furniture and lighting to a client.', ko: '자재·가구·조명 무드보드를 고객에게 보여 줘야 하는 인테리어 디자이너, 스타일리스트, 소규모 스튜디오.' },
+          { en: 'You want the moodboard and the FF&E schedule in one deck — two native tables, a native budget chart and speaker notes on every slide.', ko: '무드보드와 FF&E 스케줄을 한 덱으로 — 네이티브 표 2개, 예산 차트, 12장 전체 발표자 노트.' }
+        ],
+        notfit: [
+          { en: 'Auto-calculating schedules or live supplier pricing — use Excel or Sheets for that.', ko: '자동 계산되는 스케줄이나 실제 업체·실시간 단가가 필요할 때 — Excel·Sheets가 맞아요.' },
+          { en: 'Finished interior photographs or 3D renders; photos are not included.', ko: '완성된 인테리어 사진이나 3D 렌더가 들어 있을 거라 기대할 때 — 사진은 제공하지 않아요.' }
+        ]
+      },
+      'bim-16': {
+        no: '08',
+        name: { en: 'BIM & Revit Practice Deck 16', ko: '건축 BIM · Revit 실무 덱 16' },
+        meta: { en: '16 SLIDES · PPTX · KO · LOD 200 / 300 / 350', ko: '16장 · PPTX · 국문 · LOD 200 / 300 / 350' },
+        price: '₩59,000 (KO)',
+        status: 'COMING SOON',
+        live: null, alt: null,
+        ask: { url: 'mailto:l.pearllee22@gmail.com?subject=%5BPlain%20Grid%20Studio%5D%20BIM%20%26%20Revit%20Practice%20Deck%20%EC%B6%9C%EC%8B%9C%20%EB%AC%B8%EC%9D%98', en: 'Ask about release ↗', ko: '출시 문의 ↗' },
+        facts: [
+          { k: { en: 'Slides', ko: '슬라이드' }, v: { en: '16 slides · 16:9', ko: '16장 · 16:9' } },
+          { k: { en: 'Objects', ko: '개체' }, v: { en: '1,014 shapes', ko: '도형 개체 1,014개' } },
+          { k: { en: 'Tables', ko: '표' }, v: { en: '6 native tables (291 cells)', ko: '네이티브 표 6개(291칸)' } },
+          { k: { en: 'Charts', ko: '차트' }, v: { en: 'None', ko: '없음' } },
+          { k: { en: 'Speaker notes', ko: '발표자 노트' }, v: { en: 'All 16 slides', ko: '16장 전체' } },
+          { k: { en: 'Photos', ko: '사진' }, v: { en: '0 · blank frames', ko: '0장 · 빈 프레임' } },
+          { k: { en: 'Font', ko: '폰트' }, v: { en: 'Noto Sans CJK KR', ko: 'Noto Sans CJK KR' } },
+          { k: { en: 'Language', ko: '언어' }, v: { en: 'Korean only (KO)', ko: '국문(KO)만' } }
+        ],
+        best: [
+          { en: 'BIM and Revit practitioners who document Scan-to-BIM, LOD scope, clash workflow and delivery QA.', ko: 'Scan-to-BIM, LOD 범위, 간섭 검토, 납품 QA를 실무 기록으로 정리하는 건축 BIM·Revit 실무자.' },
+          { en: 'You want native tables and one or two lines of speaker notes on every slide.', ko: '네이티브 표와 16장 모두의 발표자 노트가 필요할 때.' }
+        ],
+        notfit: [
+          { en: 'You expect real drawings, screenshots or photos inside — this is a blank template.', ko: '실제 도면·스크린샷·사진이 들어 있는 완성 사례집을 찾을 때 — 이 덱은 빈 템플릿이에요.' },
+          { en: 'You need auto-calculating estimate sheets; the tables have no formulas.', ko: '금액·공수가 자동 계산되는 견적표가 필요할 때 — 표에는 수식이 없어요.' }
+        ]
+      }
+    };
+
+    const specModal = document.getElementById('specModal');
+    const specDialog = specModal.querySelector('.spec-dialog');
+    const specClose = document.getElementById('specClose');
+    let specTrigger = null;
+
+    function setBi(el, obj) {
+      el.setAttribute('data-en', obj.en);
+      el.setAttribute('data-ko', obj.ko);
+    }
+
+    function renderSpec(key) {
+      const d = SPEC_DATA[key];
+      if (!d) return;
+      document.getElementById('specNo').textContent = 'TEMPLATE SPEC · ' + d.no + ' / 08';
+      setBi(document.getElementById('specTitle'), d.name);
+      setBi(document.getElementById('specMeta'), d.meta);
+      document.getElementById('specPrice').textContent = d.price;
+      document.getElementById('specStatus').textContent = d.status;
+
+      const facts = document.getElementById('specFacts');
+      facts.innerHTML = '';
+      d.facts.forEach((f) => {
+        const row = document.createElement('div');
+        row.className = 'spec-fact';
+        const dt = document.createElement('dt');
+        dt.className = 'mono';
+        setBi(dt, f.k);
+        const dd = document.createElement('dd');
+        setBi(dd, f.v);
+        row.appendChild(dt);
+        row.appendChild(dd);
+        facts.appendChild(row);
+      });
+
+      const fillList = (id, items) => {
+        const ul = document.getElementById(id);
+        ul.innerHTML = '';
+        items.forEach((it) => {
+          const li = document.createElement('li');
+          setBi(li, it);
+          ul.appendChild(li);
+        });
+      };
+      fillList('specBest', d.best);
+      fillList('specNotFit', d.notfit);
+
+      const live = document.getElementById('specLive');
+      const alt = document.getElementById('specAlt');
+      const ask = document.getElementById('specAsk');
+      [live, alt, ask].forEach((b) => { b.hidden = true; b.removeAttribute('href'); });
+      if (d.live) { live.hidden = false; live.href = d.live.url; setBi(live, d.live); }
+      if (d.alt) { alt.hidden = false; alt.href = d.alt.url; setBi(alt, d.alt); }
+      if (d.ask) { ask.hidden = false; ask.href = d.ask.url; setBi(ask, d.ask); }
+
+      applyLang(currentLang);
+    }
+
+    function openSpec(key, trigger) {
+      if (!SPEC_DATA[key]) return;
+      specTrigger = trigger || null;
+      renderSpec(key);
+      specModal.hidden = false;
+      document.body.classList.add('spec-open');
+      requestAnimationFrame(() => specDialog.focus());
+    }
+
+    function closeSpec() {
+      if (specModal.hidden) return;
+      specModal.hidden = true;
+      document.body.classList.remove('spec-open');
+      if (specTrigger && typeof specTrigger.focus === 'function') specTrigger.focus();
+      specTrigger = null;
+    }
+
+    specClose.addEventListener('click', closeSpec);
+    specModal.addEventListener('click', (e) => { if (e.target === specModal) closeSpec(); });
+    document.addEventListener('keydown', (e) => {
+      if (specModal.hidden) return;
+      if (e.key === 'Escape') { closeSpec(); return; }
+      if (e.key === 'Tab') {
+        const focusables = specDialog.querySelectorAll('a[href], button:not([disabled])');
+        const list = Array.from(focusables).filter((el) => !el.hidden && el.offsetParent !== null);
+        if (!list.length) return;
+        const first = list[0];
+        const last = list[list.length - 1];
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === specDialog)) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    // Whole-card click opens the spec; links and buttons keep their own action
+    document.querySelectorAll('.tpl-card').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        openSpec(card.dataset.spec, card);
+      });
+    });
+    document.querySelectorAll('.tpl-spec-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const card = btn.closest('.tpl-card');
+        openSpec(card.dataset.spec, btn);
+      });
+    });
+
+    // ── v5: Public Notes tag filter ───────────────────────────
+    const noteChips = document.querySelectorAll('.note-chip');
+    const noteRows = document.querySelectorAll('.note-row');
+    noteChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        noteChips.forEach((c) => { c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); });
+        chip.classList.add('active');
+        chip.setAttribute('aria-pressed', 'true');
+        const filter = chip.dataset.nfilter;
+        noteRows.forEach((row) => {
+          const tags = (row.dataset.ntag || '').split(/\s+/);
+          row.hidden = !(filter === 'all' || tags.includes(filter));
+        });
+      });
     });
   </script>
 </body>
